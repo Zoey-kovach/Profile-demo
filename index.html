@@ -1,415 +1,585 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <meta content="" name="keywords">
-  <meta content="" name="description">
-
-  <!-- Favicons -->
-  <link href="img/favicon.png" rel="icon">
-  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Bootstrap CSS File -->
-  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Libraries CSS Files -->
-  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
-  <link href="lib/animate/animate.min.css" rel="stylesheet">
-  <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
-  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-  <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
-
-  <!-- Main Stylesheet File -->
-  <link href="css/style.css" rel="stylesheet">
-
- 
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Visual Price Book</title>
+<style>
+:root{--tile:#fff;--tileink:#1d1d1b;--tilemute:#6b6a64;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f4ef;--card:#fff;--ink:#1d1d1b;--mute:#6b6a64;--line:#e3dfd5;--acc:#1f6f5c;--accink:#fff;--warn:#b3402a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tile:#26302d;--tileink:#fff;--tilemute:rgba(255,255,255,.8);--bg:#161615;--card:#222221;--ink:#f0eee8;--mute:#a09e95;--line:#38372f;--acc:#46b79d;--accink:#0d1a16;--warn:#e27a62}}
+:root[data-theme="dark"]{--tile:#26302d;--tileink:#fff;--tilemute:rgba(255,255,255,.8);--bg:#161615;--card:#222221;--ink:#f0eee8;--mute:#a09e95;--line:#38372f;--acc:#46b79d;--accink:#0d1a16;--warn:#e27a62}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px;max-width:720px;margin:0 auto}
+h1{font-size:20px;margin:4px 0 10px}
+input,select,button,textarea{font:inherit;color:var(--ink)}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+button{border:0;border-radius:10px;padding:11px 14px;background:var(--acc);color:var(--accink);font-weight:600}
+button.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button.warn{background:var(--warn);color:#fff}
+.row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.chip{flex:none;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+.chip.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:var(--tile);color:var(--tileink);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--line)}
+.ph{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:repeating-linear-gradient(45deg,var(--line),var(--line) 10px,var(--bg) 10px,var(--bg) 20px)}
+.card .ph b{font-size:30px;letter-spacing:1px;margin:0;color:var(--tileink)}.card .ph span{font-size:12px;color:var(--tilemute)}
+.card .t{padding:8px 10px}.card b{display:block;font-size:15px}.card span{color:var(--tilemute);font-size:13px}
+.pick{position:absolute;top:6px;left:6px;width:28px;height:28px;border-radius:8px;background:rgba(0,0,0,.45);color:#fff;border:2px solid #fff;padding:0;font-size:16px}
+.pick.on{background:var(--acc)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet.show{display:flex}
+.panel{background:var(--bg);width:100%;max-width:720px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.big{font-size:30px;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0}
+.tbl td{padding:9px 6px;border-bottom:1px solid var(--line)}.tbl td:last-child{text-align:right;font-weight:600}
+.bar{position:sticky;bottom:8px;display:none;margin-top:10px}.bar.show{display:flex}
+.mute{color:var(--mute);font-size:13px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.lb{display:block;text-align:center;border-radius:10px;padding:11px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+img.prev{max-height:160px;width:auto;border-radius:10px;margin-bottom:8px}
+button{transition:transform .12s,filter .2s,background-color .3s}button:active{transform:scale(.95)}
+body,.panel,.card{transition:background-color .35s,color .35s,border-color .35s}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{50%{transform:scale(1.35)}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+.card{transition:transform .2s,box-shadow .2s,background-color .35s}
+.card.an{animation:rise .5s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+.card:active{transform:scale(.97)}
+@media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.2)}}
+.card img{animation:fade .6s backwards}
+.sheet.show{animation:fade .2s}.sheet.show .panel{animation:slide .3s cubic-bezier(.2,.9,.3,1)}
+.bar.show{animation:slide .25s}.pick.on{animation:pop .3s}.chip.on{animation:pop .25s}
+h1{background:linear-gradient(90deg,var(--acc),#e8a33d,var(--acc));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:rip .55s ease-out;pointer-events:none}
+html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!important;transition:none!important}
+@keyframes sweep{60%,100%{transform:translateX(100%)}}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(130,190,170,.28) 50%,transparent 60%);transform:translateX(-100%);animation:sweep 5.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*300ms)}
+</style>
 </head>
+<body>
+<div class="row" style="align-items:center"><h1 style="flex:1">Visual Price Book</h1><button class="ghost" id="cbtn" style="flex:none;margin-right:6px">🧮</button><button class="ghost" id="th" style="flex:none">◐ Auto</button></div>
+<div class="row"><input id="q" type="search" placeholder="Search by name…"><button id="add">+ Add item</button></div>
+<label class="mute" style="display:flex;gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" id="stg" style="width:auto"> Show Maydan starter items</label>
+<div class="chips" id="chips"></div>
+<div class="chips" id="tchips"></div>
+<div class="row"><select id="fs"><option value="def">Sort: default</option><option value="new">Newest added</option><option value="old">Oldest added</option><option value="edit">Recently edited</option><option value="az">Name A to Z</option><option value="lo">Price low to high</option><option value="hi">Price high to low</option></select><select id="fh"><option value="all">Show: everything</option><option value="attn">Needs attention</option><option value="nophoto">No photo</option><option value="noprice">No price</option><option value="nodesc">No description</option><option value="new7">Added last 7 days</option><option value="edit7">Edited last 7 days</option><option value="mine">My own items</option></select></div>
+<div class="row" id="fr" style="display:none"><select id="fb"></select><select id="fc"></select></div>
+<div class="grid" id="grid"></div>
+<p class="mute" id="empty" style="display:none">No items yet. Tap “+ Add item”, snap a photo, enter name and price.</p>
+<div class="row bar" id="bar"><button id="bundle">Bundle total (<span id="n">0</span>)</button><button class="warn" id="dsel" style="flex:none">Delete</button><button class="ghost" id="clr">Clear</button></div>
+<div class="row"><button class="ghost" id="qe">Quick edit</button><button class="ghost" id="sa">Select all</button><button class="ghost" id="tools">Settings</button></div>
 
-<body id="page-top">
+<div id="cam" style="display:none;position:fixed;inset:0;z-index:20;background:#000;flex-direction:column"><video id="cv" playsinline autoplay muted style="flex:1;min-height:0;width:100%;object-fit:cover"></video><div class="row" style="padding:12px;margin:0"><button class="ghost" id="cx">Cancel</button><button id="cs">Capture</button><button class="ghost" id="cf">Flip</button></div></div>
+<div id="crop" style="display:none;position:fixed;inset:0;z-index:20;background:#000;flex-direction:column;align-items:center;justify-content:center"><div style="color:#fff;padding:8px">Drag on the photo to select the label text</div><canvas id="cc" style="touch-action:none;max-width:100%"></canvas><div class="row" style="padding:12px;width:100%;margin:0"><button class="ghost" id="crx">Cancel</button><button id="crg">Read selected area</button></div></div>
+<div id="vwr" style="display:none;position:fixed;inset:0;z-index:30;background:#000"><div id="vw" style="display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory"></div><div id="vwc" style="position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;color:#fff;font-size:14px;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:99px"></div><button id="vwx" style="position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:12px">✕ Close</button><div style="position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#fff;font-size:13px">Swipe for more photos. Tap a photo to zoom, then drag to look around.</div></div>
+<div id="lens" style="display:none;position:fixed;inset:0;z-index:20;background:#000;flex-direction:column"><div style="color:#fff;padding:8px;font-size:14px">Tap words to select them. Drag across words to select a phrase.</div><div style="flex:1;min-height:0;overflow:auto;display:flex;justify-content:center"><div id="lc" style="position:relative;touch-action:none"></div></div><div id="lsel" style="color:#fff;padding:6px 10px;font-size:15px;min-height:30px"></div><div class="row" style="padding:8px 12px;margin:0;flex-wrap:wrap"><button id="ln">→ Name</button><button id="lb2">→ Brand</button><button id="ld">→ Description</button><button id="lp">→ Price</button></div><div class="row" style="padding:0 12px 12px;margin:0"><button class="ghost" id="lx">Close</button><button class="ghost" id="lcl">Clear</button></div></div>
+<div class="sheet" id="sh"><div class="panel" id="pn"></div></div>
 
-  <!--/ Nav Star /-->
-  <nav class="navbar navbar-b navbar-trans navbar-expand-md fixed-top" id="mainNav">
-    <div class="container">
-      <a class="navbar-brand js-scrol" href="#page-top">Sparklight</a>
-      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarDefault"
-        aria-controls="navbarDefault" aria-expanded="false" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="navbar-collapse collapse justify-content-end" id="navbarDefault">
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link js-scroll active" href="#home">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#service">Services</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#Portfolio">Portfolio</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#contact">Contact</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-  <!--/ Nav End /-->
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+const DEF_CATS=["Towels","Mirrors","Wall decor","Furniture","Rugs","Lighting","Bedding","Kitchen","Other"];
+const DISC=[10,20,30,40];
+const COLORS=["White","Black","Grey","Beige","Cream","Brown","Gold","Silver","Blue","Navy","Green","Red","Pink","Yellow","Orange","Purple","Multicolor"];
+const DEF_TYPES={"Towels":["Bath towel","Hand towel","Face cloth","Beach towel"],"Mirrors":["Wall mirror","Floor mirror","Vanity mirror"],"Wall decor":["Frames","Wall art","Clocks","Shelves"],"Furniture":["Chairs","Tables","Cabinets","Stools"],"Rugs":["Small","Large","Runner"]};
+let items=[],cats=[],types={},cat="All",type="All",brand="All",color="All",sel=new Set(),lastList=[],starterOn=false,scanOn=true,lastFk="",fShow="all",fSort="def",smp=null,db;
+const $=id=>document.getElementById(id);
+const money=n=>"GHS "+(Math.round(n*100)/100).toLocaleString("en-GH",{minimumFractionDigits:2,maximumFractionDigits:2});
+const initials=n=>n.replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("");
+const PH="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52"><rect width="52" height="52" fill="#888"/><text x="26" y="35" font-size="28" text-anchor="middle" fill="#fff">+</text></svg>');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-  <!--/ Intro Skew Star /-->
-  <div id="home" class="intro route bg-image" style="background-image: url(img/ross-findon.jpg)">
-    <div class="overlay-itro"></div>
-    <div class="intro-content display-table">
-      <div class="table-cell">
-        <div class="container">
-          <!--<p class="display-6 color-d">Hello, world!</p>-->
-          <h1 class="intro-title mb-4">I am Joey Kovach</h1>
-          <p class="intro-subtitle"><span class="text-slider-items">Web Developer,Web Designer,Frontend Developer,IT Support Specialist</span><strong class="text-slider"></strong></p>
-         
-          <div class="d-flex gap-5 pt-2 justify-content-center">
-            <a class="btn-custom-download" href="#contact">Get In Touch</a>
-        </div>
-        
-        </div>
-      </div>
-    </div>
-  </div>
-  <!--/ Intro Skew End /-->
+function open(){return new Promise((res,rej)=>{try{const r=indexedDB.open("pricebook",1);
+r.onupgradeneeded=()=>{r.result.createObjectStore("items",{keyPath:"id"});r.result.createObjectStore("meta")};
+r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+const tx=(s,m="readonly")=>db.transaction(s,m).objectStore(s);
+const req=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function load(){try{db=await open();items=await req(tx("items").getAll());
+const c=await req(tx("meta").get("cats"));cats=c||DEF_CATS.slice();types=(await req(tx("meta").get("types")))||JSON.parse(JSON.stringify(DEF_TYPES));starterOn=(await req(tx("meta").get("starterOn")))===true;scanOn=(await req(tx("meta").get("scanOn")))!==false}catch(e){cats=DEF_CATS.slice();types=JSON.parse(JSON.stringify(DEF_TYPES));items=[];$("empty").textContent="Storage unavailable here, so items won’t be saved."}render()}
+async function saveItem(it){const i=items.findIndex(x=>x.id===it.id);if(i>=0)items[i]=it;else items.push(it);try{await req(tx("items","readwrite").put(it))}catch(e){toast("Couldn’t save to this device. Make a backup soon.")}cloudPush(it)}
+async function delItem(id){items=items.filter(x=>x.id!==id);sel.delete(id);try{await req(tx("items","readwrite").delete(id))}catch(e){}if(cloud.on&&isAdmin)try{await cloud.F.deleteDoc(cloud.F.doc(cloud.db,"items",id))}catch(e){toast("Couldn’t delete online: "+(e.code||""))}}
+async function saveCats(){try{const s=tx("meta","readwrite");s.put(cats,"cats");s.put(types,"types")}catch(e){}}
 
-  <section id="about" class="about-mf sect-pt4 route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="box-shadow-full">
-            <div class="row">
-              <div class="col-md-6">
-                <div class="row">
-                  <div class="col-sm-6 col-md-5">
-                    <div class="about-img">
-                      <img src="img/T2.jpg" class="img-fluid rounded b-shadow-a" alt="">
-                    </div>
-                  </div>
-                  <div class="col-sm-6 col-md-7">
-                    <div class="about-info">
-                      <p><span class="title-s">Name: </span> <span>Joseph Boye-Doe</span></p>
-                      <p><span class="title-s">Profile: </span> <span>Front End developer</span></p>
-                      <p><span class="title-s">Email: </span> <span>jboyedoe0001@gmail.com</span></p>
-                      <p><span class="title-s">Phone: </span> <span>(233) 547-157-164</span></p>
-                    </div>
-                  </div>
-                </div>
-                <div class="skill-mf">
-                  <p class="title-s text-center">Skill</p>
+function render(){const vis=items.filter(i=>starterOn||!/^m\d+$/.test(i.id));
+const ch=["All",...cats.filter(c=>starterOn||!M_TYPES[c]||DEF_CATS.includes(c)||vis.some(i=>i.cat===c))];if(!ch.includes(cat))cat="All";$("chips").innerHTML=ch.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+const tl=cat==="All"?[]:(types[cat]||[]);if(type!=="All"&&!tl.includes(type))type="All";
+$("tchips").innerHTML=tl.length?["All",...tl].map(t=>`<button class="chip ${t===type?"on":""}" data-t="${esc(t)}">${esc(t)}</button>`).join(""):"";
+const bl=[...new Set(vis.map(i=>i.brand).filter(Boolean))].sort(),cl=[...new Set(vis.map(i=>i.color).filter(Boolean))].sort();
+if(!bl.includes(brand))brand="All";if(!cl.includes(color))color="All";
+$("fb").innerHTML=`<option value="All">All brands</option>`+bl.map(b=>`<option ${b===brand?"selected":""}>${esc(b)}</option>`).join("");
+$("fc").innerHTML=`<option value="All">All colors</option>`+cl.map(c=>`<option ${c===color?"selected":""}>${esc(c)}</option>`).join("");
+$("fr").style.display=bl.length||cl.length?"flex":"none";
+const q=$("q").value.toLowerCase().trim();
+const list=lastList=applyFS(vis.filter(i=>(cat==="All"||i.cat===cat)&&(type==="All"||i.type===type)&&(brand==="All"||i.brand===brand)&&(color==="All"||i.color===color)&&(!q||i.name.toLowerCase().includes(q)||(i.sku||"").toLowerCase().includes(q)||(i.brand||"").toLowerCase().includes(q)||(i.color||"").toLowerCase().includes(q)||(i.desc||"").toLowerCase().includes(q))));
+const fk=[cat,type,brand,color,q,vis.length,fShow,fSort].join("|"),an=fk!==lastFk;lastFk=fk;
+$("grid").innerHTML=list.map((i,ix)=>`<div class="card${an?" an":""}" data-id="${i.id}" style="--i:${Math.min(ix,14)}"><button class="pick ${sel.has(i.id)?"on":""}" data-p="${i.id}">${sel.has(i.id)?"✓":""}</button>${i.img?`<img src="${i.img}" alt="">`:`<div class="ph"><b>${esc(initials(i.name))}</b><span>No photo yet</span></div>`}<div class="t"><b>${esc(i.name)}</b><span>${[i.brand,i.color,i.type,i.nodisc?"No discount":""].filter(Boolean).map(esc).join(" · ")}</span><span style="display:block;color:var(--tileink);font-weight:600">${i.variants&&i.variants.length?"from "+money(Math.min(...i.variants.map(v=>v.price))):money(i.price)}</span></div></div>`).join("");
+if(!list.length&&vis.length)$("grid").innerHTML='<p class="mute" style="grid-column:1/-1">No items match these filters.</p>';
+$("empty").style.display=vis.length?"none":"block";$("stg").checked=starterOn;
+$("n").textContent=sel.size;$("bar").classList.toggle("show",sel.size>0)}
 
-                  <span>HTML</span>
-                  <span class="pull-right">85%</span>
-                  <div class="progress">
-                    <div class="progress-bar" data-width="85" role="progressbar" style="width: 0%;" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                
-                  <span>CSS</span>
-                  <span class="pull-right">60%</span>
-                  <div class="progress">
-                    <div class="progress-bar" data-width="60" role="progressbar" style="width: 0%;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                
-                  <span>BOOTSTRAP</span>
-                  <span class="pull-right">90%</span>
-                  <div class="progress">
-                    <div class="progress-bar" data-width="90" role="progressbar" style="width: 0%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                
-                  <span>JAVASCRIPT</span>
-                  <span class="pull-right">50%</span>
-                  <div class="progress">
-                    <div class="progress-bar" data-width="50" role="progressbar" style="width: 0%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                  <span>SQL</span>
-                   <span class="pull-right">70%</span>
-                  <div class="progress">
-                    <div class="progress-bar" data-width="70" role="progressbar" style="width:0%" aria-valuenow="70" aria-valuemin="0"
-                      aria-valuemax="100"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="about-me pt-4 pt-md-0">
-                  <div class="title-box-2">
-                    <h5 class="title-left">
-                      About me
-                    </h5>
-                  </div>
-                  <p class="lead">
-                    Hey, nice to meet you. I'm Joseph, a Front-End Developer and IT Support Specialist based in Accra, Ghana
-                  </p>
-                  <p class="lead">
-                    As a Web Designer & Developer I specialize in creating visually stunning and user-friendly websites. . From concept to deployment, I ensure that each site not only looks great but also performs seamlessly across all devices.  
-                  </p>
-                  <p class="lead">
-                    As an IT support Specialist, my experience includes troubleshooting hardware and software issues and providing technical assistance to ensure smooth operations. I am adept at diagnosing problems quickly and providing effective solutions to minimize downtime.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+function sheet(html){$("pn").innerHTML=html;$("sh").classList.add("show")}
+function close(){$("sh").classList.remove("show")}
+$("sh").onclick=e=>{if(e.target.id==="sh")close()};
 
-  <!--/ Section Services Star /-->
-  <section id="service" class="services-mf route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="title-box text-center">
-            <h3 class="title-a">
-              Services
-            </h3>
-            <p class="subtitle-a">
-              At Your Service
-            </p>
-            <div class="line-mf"></div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-4">
-          <div class="service-box">
-            <div class="service-ico">
-              <span class="ico-circle"><i class="ion-monitor"></i></span>
-            </div>
-            <div class="service-content">
-              <h2 class="s-title">Web Design</h2>
-              <p class="s-description text-center">
-                 Designing and Implementing of aesthetic layouts and features that suits ones style of preference.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="service-box">
-            <div class="service-ico">
-              <span class="ico-circle"><i class="ion-code-working"></i></span>
-            </div>
-            <div class="service-content">
-              <h2 class="s-title">Web Development</h2>
-              <p class="s-description text-center">
-                Creating and Developing websites with features to keep up with current technologies
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="service-box">
-            <div class="service-ico">
-              <span class="ico-circle"><i class="ion-person"></i></span>
-            </div>
-            <div class="service-content">
-              <h2 class="s-title">IT Support</h2>
-              <p class="s-description text-center">
-               Providing and assisting with IT based technicalities as well as customer related issues with support. 
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!--/ Section Services End /-->
+async function loadBmp(file,max){const tries=[()=>createImageBitmap(file),()=>createImageBitmap(file,{resizeWidth:max*2,resizeQuality:"low"}),()=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error("decode"));im.src=URL.createObjectURL(file)}),()=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error("decode"));im.src=fr.result};fr.onerror=()=>rej(fr.error);fr.readAsDataURL(file)})];for(const t of tries){try{return await t()}catch(e){}}throw new Error("decode")}
+function drawSmall(bmp,max){const w=bmp.width,h=bmp.height,s=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.7)}
+async function compress(file,max=640){const b=await loadBmp(file,max);const d=drawSmall(b,max);if(b.close)b.close();return d}
+async function compressOld2(file,max=640){
+let bmp;try{bmp=await createImageBitmap(file)}catch(e){bmp=await new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("decode"))};im.src=u})}
+const w=bmp.width,h=bmp.height,s=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);if(bmp.close)bmp.close();return c.toDataURL("image/jpeg",.7)}
+function compressOld(file,max=640){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);
+im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");
+c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.7))};im.onerror=rej;im.src=u})}
 
+function form(it){const n=!it;it=it||{id:"i"+Date.now(),name:"",cat:cat==="All"?cats[0]:cat,price:"",sku:"",img:""};
+let img=it.img||"",big="",imgs=it.imgs&&it.imgs.length?[...it.imgs]:(it.img?[it.img]:[]),bigs=[];
+sheet(`<h3>${n?"Add item":"Edit item"}</h3><div class="opts" id="ths"></div><img id="pv" style="display:none" alt="">
+<div class="row"><button class="ghost" id="tk" type="button">📷 Take photo</button><label class="lb" for="g">🖼️ From gallery</label></div><input id="f" class="vh" type="file" accept="image/*" capture="environment"><input id="g" class="vh" type="file" accept="image/*"><p class="mute" id="pe" style="margin:0 0 6px"></p><div id="scw" style="display:none"><label class="mute" style="display:flex;gap:8px;align-items:center;margin:0 0 6px"><input type="checkbox" id="sct" style="width:auto"> Label scanner on</label><div id="scx"><label class="lb" for="g2" style="margin-bottom:6px">🖼️ Pick a gallery photo and scan it</label><input id="g2" class="vh" type="file" accept="image/*"><button class="ghost" id="sel" type="button" style="width:100%;margin-bottom:6px;display:none">Select an area of the photo to read</button><button class="ghost" id="lns" type="button" style="width:100%;margin-bottom:6px">Tap words on the photo to select text</button><button class="ghost" id="scn" type="button" style="width:100%;margin-bottom:6px">🔍 Read text from photo</button></div></div><div id="sr"></div>
+<input id="nm" placeholder="Item name" value="${esc(it.name)}" style="margin-bottom:8px">
+<div class="row"><select id="ct">${cats.map(c=>`<option ${c===it.cat?"selected":""}>${esc(c)}</option>`).join("")}</select>
+<select id="ty"></select></div><div class="row"><input id="pr" type="number" inputmode="decimal" placeholder="Price (GHS)" value="${it.price}"></div>
+<div class="row"><input id="br" list="brl" placeholder="Brand" value="${esc(it.brand||"")}"><input id="co" list="col" placeholder="Color" value="${esc(it.color||"")}"></div><datalist id="brl">${[...new Set(items.map(i=>i.brand).filter(Boolean))].map(b=>`<option value="${esc(b)}">`).join("")}</datalist><datalist id="col">${COLORS.map(c=>`<option value="${c}">`).join("")}</datalist>
+<label style="display:flex;gap:10px;align-items:center;margin:0 0 8px"><input type="checkbox" id="nd" ${it.nodisc?"checked":""} style="width:auto"> No discount on this item</label><input id="mx" type="number" inputmode="decimal" placeholder="Max discount % (optional)" value="${it.maxd||""}" style="margin-bottom:8px">
+<input id="sk" placeholder="Code / SKU (optional)" value="${esc(it.sku||"")}" style="margin-bottom:10px">
+<textarea id="ds" rows="4" placeholder="Description: size in cm, material, details…" style="margin-bottom:8px">${esc(it.desc||"")}</textarea>
+<div class="row"><button type="button" class="ghost" id="srt" style="margin-bottom:8px">Sort text into categories</button><button type="button" class="ghost" id="mic" style="margin-bottom:8px">🎤 Dictate</button></div>
+<div class="mute">Sizes / variants with their own price (e.g. King, Queen)</div><div id="vl"></div><button type="button" class="ghost" id="va" style="margin:4px 0 10px">+ Add size / variant</button>
+<details style="margin-bottom:10px" ${(it.pieces||[]).length?"open":""}><summary class="mute">Set pieces (furniture: 1, 2, 3 seaters…)</summary><div class="mute" style="margin:4px 0">Each piece has a price and quantity. The total is worked out for you.</div><div id="pl"></div><div id="pt" class="mute"></div><button type="button" class="ghost" id="pa2" style="margin:4px 0">+ Add piece</button><button type="button" class="ghost" id="ps3" style="margin:4px 0 4px 6px">+ Sofa set: 1, 2, 3-seater</button></details>
+<div class="row"><button id="sv">Save</button>${n?'<button class="ghost" id="sn">Save + next</button>':'<button class="warn" id="dl">Delete</button>'}</div>`);
+const fillTy=s=>{const l=types[$("ct").value]||[];$("ty").innerHTML=l.length?`<option value="">Type (optional)</option>`+l.map(t=>`<option ${t===s?"selected":""}>${esc(t)}</option>`).join(""):`<option value="">No types set</option>`};
+fillTy(it.type);$("ct").onchange=()=>fillTy("");
+const pickImg=auto=>async e=>{const f=e.target.files[0];if(!f)return;if(imgs.length>=4){$("pe").textContent="Up to 4 photos per item. Remove one first.";e.target.value="";return}$("pe").textContent="Loading photo…";try{let sm,bg,src=f,dg="";try{const buf=await f.arrayBuffer();src=new Blob([buf],{type:/^image\//.test(f.type)?f.type:"image/jpeg"})}catch(z){dg=" Read error: "+((z&&z.name)||"unknown")}
+try{const bm=await loadBmp(src,1600);sm=drawSmall(bm,640);bg=drawSmall(bm,1600);if(bm.close)bm.close()}catch(z){if(f.size>15000000){z.dg=dg;throw z}sm=bg=await new Promise((rs,rj)=>{const fr=new FileReader();fr.onload=()=>rs(fr.result);fr.onerror=rj;fr.readAsDataURL(f)})}img=sm;big=bg;bigs.push(bg);imgs.push(sm);renderThumbs();$("pe").textContent="";if(auto){if(smp&&scanOn)setTimeout(()=>doScan(),50);else if(scanOn) $("pe").textContent="Photo added. Label scanning isn’t available in this view."}}catch(x){$("pe").textContent="Couldn’t open that photo ("+(f.type||"unknown type")+", "+(f.size/1e6).toFixed(1)+" MB). Try a smaller photo, or use Take photo."+(x&&x.dg?x.dg:"")+""}e.target.value=""};
+const fillCt=v=>{$("ct").innerHTML=cats.map(c=>`<option ${c===v?"selected":""}>${esc(c)}</option>`).join("")};
+const ex=n=>cats.find(c=>c.toLowerCase()===String(n||"").toLowerCase());
+const showScan=r=>{
+if(r.size&&!$("ds").value.includes(r.size))$("ds").value=($("ds").value+"\nSize: "+r.size).trim();
+if(r.price&&!$("pr").value)$("pr").value=r.price;if(!$("nm").value.trim()&&r.name)$("nm").value=r.name;if(!$("br").value.trim()&&r.brand)$("br").value=r.brand;if(!$("co").value.trim()&&r.color)$("co").value=r.color;
+const m=ex(r.category);if(m){$("ct").value=m;fillTy(r.type)}
+const alts=[...new Set([m,...(r.similarCategories||[]).map(ex)].filter(Boolean))],nc=r.newCategory&&!ex(r.newCategory)?r.newCategory:"";
+const nt=r.newType&&!(types[$("ct").value]||[]).some(t=>t.toLowerCase()===String(r.newType).toLowerCase())?r.newType:"";
+$("sr").innerHTML=`<div class="mute">Text found (edit it, then tap Regroup):</div><textarea id="wt" rows="3">${esc(r.raw||r.words||"")}</textarea><div class="row" style="margin:6px 0">${smp&&smp.local?`<button type="button" class="ghost" id="rg">Regroup from text</button>`:""}<button type="button" class="ghost" data-ad="1">Add to description</button></div><div class="opts">${[...new Set((r.raw||r.words||"").split(/[^A-Za-z0-9]+/).filter(w=>w.length>2))].slice(0,14).map(w=>`<button type="button" class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div><div class="mute" style="margin-bottom:6px">Grouped: ${[r.name&&"Name: "+esc(r.name),r.brand&&"Brand: "+esc(r.brand),r.color&&"Color: "+esc(r.color),r.size&&"Size: "+esc(r.size),m&&"Category: "+esc(m)].filter(Boolean).join(" · ")||"nothing matched yet. Tap words above to add them to the name."}</div><div class="mute">Category options, tap to choose:</div><div class="opts">${alts.map(c=>`<button type="button" class="chip ${c===$("ct").value?"on":""}" data-sc="${esc(c)}">${esc(c)}${c===m?" (best match)":" (similar)"}</button>`).join("")}${nc?`<button type="button" class="chip" data-nc="${esc(nc)}">+ New: ${esc(nc)}</button>`:""}</div>${nt?`<div class="opts"><button type="button" class="chip" data-nt="${esc(nt)}">+ New type: ${esc(nt)}</button></div>`:""}`;
+$("sr").onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.w){$("nm").value=($("nm").value+" "+b.dataset.w).trim();return}if(b.id==="rg"){showScan(groupText($("wt").value));return}if(b.dataset.ad){$("ds").value=($("ds").value+"\n"+$("wt").value).trim();return}
+if(b.dataset.sc){$("ct").value=b.dataset.sc;fillTy(b.dataset.sc===m?r.type:"")}
+if(b.dataset.nc){cats.push(b.dataset.nc);types[b.dataset.nc]=[];await saveCats();fillCt(b.dataset.nc);fillTy("")}
+if(b.dataset.nt){const c=$("ct").value;types[c]=[...(types[c]||[]),b.dataset.nt];await saveCats();fillTy(b.dataset.nt);b.remove()}
+[...$("sr").querySelectorAll("[data-sc]")].forEach(x=>x.classList.toggle("on",x.dataset.sc===$("ct").value))}};
+const renderThumbs=()=>{$("ths").innerHTML=imgs.map((s,i)=>`<span style="position:relative;display:inline-block"><img data-vwf="${i}" src="${s}" style="height:90px;border-radius:8px;display:block"><button type="button" data-rm="${i}" style="position:absolute;top:2px;right:2px;padding:2px 9px">×</button></span>`).join("")};
+$("ths").onclick=e=>{const im=e.target.closest("[data-vwf]");if(im){openViewer(imgs,+im.dataset.vwf);return}const b=e.target.closest("[data-rm]");if(!b)return;const i=+b.dataset.rm;imgs.splice(i,1);bigs.splice(i,1);img=imgs[0]||"";big=bigs[bigs.length-1]||"";renderThumbs()};renderThumbs();
+const rowV=(l,p)=>`<div class="row" data-vr style="align-items:center"><input data-vl placeholder="Size, e.g. King" value="${esc(l||"")}"><input data-vp type="number" inputmode="decimal" placeholder="Price" value="${p===undefined?"":p}"><button type="button" class="ghost" data-vx style="flex:none">×</button></div>`;
+(it.variants||[]).forEach(v=>$("vl").insertAdjacentHTML("beforeend",rowV(v.label,v.price)));
+$("va").onclick=()=>$("vl").insertAdjacentHTML("beforeend",rowV());
+$("vl").onclick=e=>{const x=e.target.closest("[data-vx]");if(x)x.closest("[data-vr]").remove()};
+const getVars=()=>[...$("vl").querySelectorAll("[data-vr]")].map(r=>({label:r.querySelector("[data-vl]").value.trim(),price:parseFloat(r.querySelector("[data-vp]").value)})).filter(v=>v.label&&v.price>=0);
+const rowP=(l,p,q)=>`<div class="row" data-pr2 style="align-items:center"><input data-pl placeholder="Piece, e.g. 3-seater" value="${esc(l||"")}"><input data-pp type="number" inputmode="decimal" placeholder="Price" value="${p===undefined?"":p}" style="flex:.8"><input data-pq type="number" inputmode="numeric" placeholder="Qty" value="${q||1}" style="flex:.5"><button type="button" class="ghost" data-px style="flex:none">×</button></div>`;
+const getPieces=()=>[...$("pl").querySelectorAll("[data-pr2]")].map(r=>({label:r.querySelector("[data-pl]").value.trim(),price:parseFloat(r.querySelector("[data-pp]").value),qty:parseInt(r.querySelector("[data-pq]").value)||1})).filter(p=>p.label&&p.price>=0);
+const updTot=()=>{const ps=getPieces();$("pt").textContent=ps.length?"Set total: "+money(ps.reduce((s,p)=>s+p.price*p.qty,0)):""};
+(it.pieces||[]).forEach(p=>$("pl").insertAdjacentHTML("beforeend",rowP(p.label,p.price,p.qty)));updTot();
+$("pa2").onclick=()=>$("pl").insertAdjacentHTML("beforeend",rowP());
+$("ps3").onclick=()=>{["1-seater","2-seater","3-seater"].forEach(l=>$("pl").insertAdjacentHTML("beforeend",rowP(l)));updTot();const f=$("pl").querySelector("[data-pp]");if(f)f.focus()};
+$("pl").onclick=e=>{const x=e.target.closest("[data-px]");if(x){x.closest("[data-pr2]").remove();updTot()}};$("pl").oninput=updTot;
+$("lns").onclick=()=>{const i=imgs.length-1;if(i<0){$("pe").textContent="Add a photo first.";return}openLens(bigs[i]||imgs[i])};
+$("sel").onclick=()=>{const i=imgs.length-1;if(i<0){$("pe").textContent="Add a photo first.";return}cropRead(bigs[i]||imgs[i],async c=>{$("pe").textContent="";try{showScan(groupText(await ocrText(c)))}catch(e){$("pe").textContent="Couldn’t read that area. Check your internet and try again."}})};
+const applyScan=()=>{$("sct").checked=scanOn;$("scx").style.display=scanOn?"block":"none"};applyScan();$("sct").onchange=async e=>{scanOn=e.target.checked;try{await req(tx("meta","readwrite").put(scanOn,"scanOn"))}catch(x){}applyScan()};
+{const t=setInterval(()=>{if(smp){$("scw").style.display="block";$("sel").style.display=smp.local?"block":"none";clearInterval(t)}},500);setTimeout(()=>clearInterval(t),12000)}
+$("tk").onclick=()=>openCam(async d=>{try{if(imgs.length>=4)throw 0;big=d;img=await shrink(d);bigs.push(d);imgs.push(img);renderThumbs();$("pe").textContent="";if(smp&&scanOn)setTimeout(()=>doScan(),50);else if(scanOn) $("pe").textContent="Photo added. Label scanning isn’t available in this view."}catch(x){$("pe").textContent="Couldn’t use that photo. Try again."}},()=>{$("pe").textContent="The camera is blocked in this view, so your phone’s own picker was opened instead. For the full camera, use the installed (offline) version.";$("f").click()});
+const doScan=async()=>{if(!smp)return;if(!img){$("pe").textContent="Add a photo first, then scan.";return}
+const b=$("scn"),old=b.textContent;b.disabled=true;b.textContent="Reading label…";$("pe").textContent="";
+try{const cx=Object.fromEntries(cats.map(c=>[c,types[c]||[]])),bs=[...new Set(items.map(i=>i.brand).filter(Boolean))];
+const r=await smp.json(`You read product photos for a home decor shop. Read any printed words on the product, its label or packaging. Existing categories with their types: ${JSON.stringify(cx)}. Existing brands: ${JSON.stringify(bs)}. Reply with JSON only, no other text: {"words":"short text you could read, or empty","size":"dimensions or size words seen, or empty","price":"price as a plain number if one is printed, else empty","name":"short product name","brand":"brand or empty","color":"main color or empty","category":"the best-fitting EXISTING category exactly as written, or empty","type":"an existing type of that category, or empty","similarCategories":["up to 2 other existing categories that could also fit"],"newCategory":"a new category name only if no existing one fits, else empty","newType":"a new type name if useful, else empty"}`,{images:[toBlob(big||img)],modelTier:"quick",cache:false});
+showScan(r)}catch(e){const c=e&&e.code;$("pe").textContent=e&&e.apiMsg?"Smart scan error: "+e.apiMsg:c==="not_granted"||c==="sampling_disabled"?"Scanning isn’t allowed here. You can still type the details.":c==="rate_limited"?"Too many scans. Wait a moment and try again.":c==="image_rejected"?"Claude couldn’t read that photo.":"Scan failed. Check your internet and try again."}
+b.disabled=false;b.textContent=old};$("scn").onclick=doScan;
+$("f").onchange=pickImg(true);$("g").onchange=pickImg(false);$("g2").onchange=pickImg(true);
+let micT=$("ds"),rec=null;
+$("srt").onclick=()=>showScan(groupText(($("nm").value+" "+$("ds").value).trim()));
+$("nm").onfocus=()=>{micT=$("nm");if(!rec)$("mic").textContent="🎤 Dictate into name"};$("ds").onfocus=()=>{micT=$("ds");if(!rec)$("mic").textContent="🎤 Dictate into description"};
+$("mic").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){$("pe").textContent="Voice input isn’t available here. Tap the microphone on your keyboard instead.";return}
+if(rec){rec.stop();return}
+rec=new SR();rec.lang="en-GH";rec.interimResults=false;rec.continuous=true;$("mic").textContent="⏹ Stop listening";
+rec.onresult=e=>{let t="";for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)t+=e.results[i][0].transcript+" ";if(t){micT.value=(micT.value+" "+t).trim();showScan(groupText(($("nm").value+" "+$("ds").value).trim()))}};
+rec.onerror=e=>{$("pe").textContent="Voice input stopped ("+(e.error||"error")+"). You can use the microphone on your keyboard instead."};
+rec.onend=()=>{rec=null;$("mic").textContent="🎤 Dictate"};
+try{rec.start()}catch(x){rec=null}};
+const go=async next=>{const vs=getVars(),pcs=getPieces();if($("pr").value===""){if(pcs.length)$("pr").value=pcs.reduce((s,p)=>s+p.price*p.qty,0);else if(vs.length)$("pr").value=Math.min(...vs.map(v=>v.price))}const p=parseFloat($("pr").value),nm=$("nm").value.trim();
+if(!nm||!(p>=0)||$("pr").value===""){alert&&0;$("nm").style.borderColor=nm?"":"var(--warn)";$("pr").style.borderColor=$("pr").value?"":"var(--warn)";return}
+await saveItem({...it,updated:Date.now(),created:it.created||Date.now(),addedBy:it.addedBy||userName||"Unnamed",addedDevice:it.addedDevice||devNow(),editedBy:userName||"Unnamed",editedDevice:devNow(),nodisc:$("nd").checked,maxd:parseFloat($("mx").value)||0,name:nm,cat:$("ct").value,type:$("ty").value,brand:$("br").value.trim(),color:$("co").value.trim(),price:p,sku:$("sk").value.trim(),img:imgs[0]||"",imgs,desc:$("ds").value.trim(),variants:vs,pieces:pcs});render();next?form():close()};
+$("sv").onclick=()=>go(false);if($("sn"))$("sn").onclick=()=>go(true);
+if($("dl"))$("dl").onclick=()=>{$("dl").textContent="Tap again to delete";$("dl").onclick=()=>guard(async()=>{await delItem(it.id);render();close()})}}
 
+function priceSheet(title,base,extra="",dc={}){const fx=dc.fixed||0,dbase=base-fx,nodc=dc.allow===false,rows=nodc?[]:DISC.filter(d=>!dc.max||d<=dc.max);
+sheet(`<h3>${esc(title)}</h3>${extra}<div class="mute">List price</div><div class="big">${money(base)}</div>
+${nodc?`<div class="mute" style="margin:8px 0">No discount on this item.</div>`:`<table class="tbl">${rows.map(d=>`<tr><td>${d}% off</td><td>${money(fx+dbase*(1-d/100))}</td></tr>`).join("")}</table>`}${dc.max&&!nodc?`<div class="mute">Maximum discount: ${dc.max}%</div>`:""}${fx&&!nodc?`<div class="mute">Includes ${money(fx)} of items with no discount.</div>`:""}
+<div class="row" ${nodc?'style="display:none"':""}><input id="cp" type="number" inputmode="decimal" placeholder="Custom % off"><input id="ca" type="number" inputmode="decimal" placeholder="Or agreed price"></div>
+<div id="cr" class="big" style="margin:6px 0"></div>
+<button class="ghost" id="cl" style="width:100%">Close</button>`);
+$("cl").onclick=close;countUp($("pn").querySelector(".big"),base);
+$("cp").oninput=()=>{$("ca").value="";const p=parseFloat($("cp").value);$("cr").textContent=p>=0?(dc.max&&p>dc.max?"Over the limit (max "+dc.max+"%)":money(fx+dbase*(1-p/100))):""};
+$("ca").oninput=()=>{$("cp").value="";const a=parseFloat($("ca").value);$("cr").textContent=a>=0&&base?`${money(a)} (${(Math.round((1-a/base)*1000)/10)}% off)`:""}}
 
+$("grid").onclick=e=>{const p=e.target.closest("[data-p]");
+if(p){const id=p.dataset.p;sel.has(id)?sel.delete(id):sel.add(id);render();return}
+const c=e.target.closest(".card");if(!c)return;const it=items.find(x=>x.id===c.dataset.id);
+showItem(it,0);void(`${it.img?`<img class="prev" src="${it.img}" alt="">`:""}<div class="mute">${esc([it.cat,it.type,it.brand,it.color,it.sku].filter(Boolean).join(" · "))}</div>`);
+};
 
- 
-  <div class="testimonials paralax-mf bg-image" style="background-image: url(img/overlay-bg.jpg)">
-    <div class="overlay-mf"></div>
-    <div class="container">
-      <!--/ Section Portfolio Start /-->
-<section id="Portfolio" class="portfolio-mf sect-pt4 route">
-  <div class="container">
-      <div class="row">
-          <div class="col-sm-12">
-              <div class="title-box text-center">
-                  <h3 class="title-a">
-                      Portfolio
-                  </h3>
-                  <p class="subtitle-a">
-                      Some of my latest web projects.
-                  </p>
-                  <div class="line-mf"></div>
-              </div>
-          </div>
-      </div>
-      <div class="row">
-          <!-- Portfolio Item 1 -->
-          <div class="col-md-4">
-              <div class="work-box">
-                  <div class="work-img">
-                      <img src="img/julentto-photography-CIuakYIjadc-unsplash.jpg" alt="Project 1" class="img-fluid">
-                  </div>
-                  <div class="work-content">
-                      <h2 class="w-title">Travel and Tour</h2>
-                      
-                      <a href="demos/project1/index.html" class="btn btn-primary" target="_blank">View Demo</a>
-                  </div>
-              </div>
-          </div>
+$("chips").onclick=e=>{const c=e.target.closest(".chip");if(c){cat=c.dataset.c;type="All";render()}};
+$("tchips").onclick=e=>{const c=e.target.closest(".chip");if(c){type=c.dataset.t;render()}};$("fs").onchange=e=>{fSort=e.target.value;render()};$("fh").onchange=e=>{fShow=e.target.value;render()};
+$("fb").onchange=e=>{brand=e.target.value;render()};$("fc").onchange=e=>{color=e.target.value;render()};$("q").oninput=render;$("add").onclick=()=>form();$("clr").onclick=()=>{sel.clear();render()};
+$("bundle").onclick=()=>{const l=items.filter(i=>sel.has(i.id));const t=l.reduce((s,i)=>s+i.price,0);
+const nd=l.filter(i=>i.nodisc),mx=l.filter(i=>!i.nodisc&&i.maxd).map(i=>i.maxd);
+priceSheet(`Bundle of ${l.length} items`,t,`<div class="mute">${l.map(i=>esc(i.name)).join(", ")}</div>`+(nd.length?`<div class="mute">No discount on: ${nd.map(i=>esc(i.name)).join(", ")}</div>`:""),{allow:nd.length<l.length,fixed:nd.reduce((a,i)=>a+i.price,0),max:mx.length?Math.min(...mx):0})};
 
-          <!-- Portfolio Item 2 -->
-          <div class="col-md-4">
-              <div class="work-box">
-                  <div class="work-img">
-                      <img src="img/karl-magnuson-85J99sGggnw-unsplash.jpg" alt="Project 2" class="img-fluid">
-                  </div>
-                  <div class="work-content">
-                      <h2 class="w-title">Projection</h2>
-                      <a href="demos/project2/index.html" class="btn btn-primary" target="_blank">View Demo</a>
-                  </div>
-              </div>
-          </div>
+$("tools").onclick=()=>{sheet(`<h3>Starter catalog</h3><div class="mute" style="margin-bottom:6px">Loads 92 Maydan items from maydanhome.com with their website prices in GHS. No photos, so add your own. Safe to tap again: items you already have are not overwritten.</div><label style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><input type="checkbox" id="so" ${starterOn?"checked":""} style="width:auto"> Show the Maydan starter items</label><button id="ls" style="width:100%;margin-bottom:6px;${starterOn?"":"display:none"}">Load Maydan starter items</button><p class="mute" id="lm"></p>
+<h3>Shared catalog</h3><div class="mute" id="cst" style="margin-bottom:6px"></div><textarea id="fbc" rows="4" placeholder="Paste your Firebase config here"></textarea><button id="fbb" class="ghost" style="width:100%;margin:6px 0">Connect</button><button id="fbu" class="ghost" style="width:100%;margin-bottom:6px">Upload my items to the shared catalog</button><input id="ade" type="email" placeholder="Admin email"><input id="adp" type="password" placeholder="Admin password" style="margin:6px 0"><div class="row"><button id="adi">Admin sign in</button><button class="ghost" id="ado">Sign out</button></div><p class="mute" id="adm"></p>
+<label class="lb" for="bulk" style="margin:6px 0">Import many photos from gallery</label><input id="bulk" class="vh" type="file" accept="image/*" multiple><p class="mute" id="ibm"></p>
+<h3>Your name and phone</h3><input id="un" placeholder="Your name" value="${esc(userName)}" style="margin-bottom:6px"><div class="mute" style="margin-bottom:8px">Phone: ${esc(devLabel)}</div>
+<h3>Smart scan with your own key (optional)</h3><div class="mute" style="margin-bottom:6px">Reads labels the way Claude does, so it understands names, prices and categories. The key stays on this phone only. Free option: a Gemini key from aistudio.google.com. Or a Claude API key from console.anthropic.com (pay per scan).</div><select id="aip"><option value="gemini">Gemini (free key)</option><option value="claude">Claude API key</option></select><input id="aik" type="password" placeholder="Paste key (empty = off)" style="margin:6px 0"><button id="ais" class="ghost" style="width:100%">Save key</button><p class="mute" id="aim"></p>
+<h3>Animations</h3><label style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><input type="checkbox" id="anm" ${document.documentElement.classList.contains("noanim")?"":"checked"} style="width:auto"> Movement and effects on</label>
+<h3>Categories and types</h3><div class="mute" style="margin-bottom:6px">One category per line. Put its types after a colon, separated by commas. Example: Towels: Bath towel, Hand towel</div>
+<textarea id="ca2" rows="9">${esc(cats.map(c=>c+((types[c]||[]).length?": "+types[c].join(", "):"")).join("\n"))}</textarea><button id="sc" style="margin:8px 0">Save categories</button>
+<div class="mute" style="margin-bottom:6px">${items.filter(i=>i.img).length} of ${items.length} items have photos saved on this device. App version ${APP_V}.</div><h3>Delete</h3><button class="ghost" id="cpw" style="width:100%;margin-bottom:6px">Set / change delete password</button><button class="warn" id="da" style="width:100%;margin-bottom:6px">Delete ALL items</button><div class="mute" style="margin-bottom:8px">To delete some items: tick the corner box on cards (or tap Select all), then tap Delete.</div>
+<h3>Backup</h3><div class="mute" style="margin-bottom:6px">Copy this text somewhere safe (WhatsApp to yourself, Notes). To restore, paste it back and tap Restore.</div>
+<textarea id="bk" rows="5"></textarea><div class="row" style="margin-top:8px"><button class="ghost" id="mk">Create backup text</button><button id="rs">Restore from text</button></div>
+<p class="mute" id="ms"></p><button class="ghost" id="cl2" style="width:100%">Close</button>`);
+$("cl2").onclick=close;
+updCloud();
+$("fbb").onclick=async()=>{const cfg=parseFbCfg($("fbc").value);if(!cfg.projectId||!cfg.apiKey){$("cst").textContent="That doesn\u2019t look like a Firebase config. Paste the whole block.";return}
+try{localStorage.setItem("pb-fb",JSON.stringify(cfg))}catch(x){}
+try{$("cst").textContent="Connecting\u2026";await cloudInit(cfg);updCloud()}catch(e){$("cst").textContent="Couldn\u2019t connect: "+(e.message||e)}};
+$("fbu").onclick=async()=>{if(!cloud.on){$("cst").textContent="Connect first.";return}let n=0;for(const it of items){if(/^m\d+$/.test(it.id)&&!it.updated)continue;await cloudPush(it);n++;$("cst").textContent="Uploading "+n+"\u2026"}$("cst").textContent="Uploaded "+n+" items with their photos."};
+$("adi").onclick=async()=>{if(!cloud.on){$("adm").textContent="Connect first.";return}try{await cloud.U.signInWithEmailAndPassword(cloud.auth,$("ade").value.trim(),$("adp").value);$("adm").textContent="Signed in as admin."}catch(e){$("adm").textContent="Sign-in failed: "+(e.code||e.message)}};
+$("ado").onclick=async()=>{if(cloud.on){await cloud.U.signOut(cloud.auth);$("adm").textContent="Signed out."}};
+$("bulk").onchange=async e=>{const fs=[...e.target.files];let n=0;for(const f of fs){try{const bm=await loadBmp(f,640),d=drawSmall(bm,640);if(bm.close)bm.close();const t=Date.now();await saveItem({id:"i"+t+"_"+n,name:"New item "+(items.length+1),cat:cats[0],type:"",brand:"",color:"",price:0,sku:"",img:d,imgs:[d],desc:"",variants:[],pieces:[],created:t,updated:t,addedBy:userName||"Unnamed",addedDevice:devNow(),editedBy:userName||"Unnamed",editedDevice:devNow()});n++;$("ibm").textContent="Imported "+n+" of "+fs.length}catch(x){}}
+$("ibm").textContent="Imported "+n+" of "+fs.length+". Use Show: Needs attention to fill in names and prices.";e.target.value="";render()};
+$("un").onchange=e=>{userName=e.target.value.trim();try{localStorage.setItem("pb-name",userName)}catch(x){}};
+$("aip").value=aiProv;$("aik").value=aiKey;
+$("ais").onclick=()=>{aiProv=$("aip").value;aiKey=$("aik").value.trim();try{localStorage.setItem("pb-ai",JSON.stringify({p:aiProv,k:aiKey}))}catch(x){}if(!window.claude)smp=aiKey?{json:aiJson}:{json:ocrJson,local:true};$("aim").textContent=aiKey?"Smart scan is on. Scans now use "+(aiProv==="claude"?"Claude":"Gemini")+".":"Smart scan is off. Using the basic text reader."};
+$("anm").onchange=e=>{document.documentElement.classList.toggle("noanim",!e.target.checked);try{localStorage.setItem("pb-anim",e.target.checked?"1":"0")}catch(x){}};
+$("cpw").onclick=async()=>{const h=await getPw();if(!h)newPw(null);else askPw(h,async()=>newPw(null),"Enter your current password","Continue")};
+$("so").onchange=e=>setStarter(e.target.checked);
+$("da").onclick=async()=>{const b=$("da");if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="Tap again to delete all "+items.length+" items";setTimeout(()=>{if($("da")===b){b.dataset.s="";b.textContent="Delete ALL items"}},5000);return}guard(async()=>{const ids=items.map(i=>i.id);try{await req(tx("items","readwrite").clear())}catch(x){}items=[];sel.clear();if(cloud.on&&isAdmin)for(const id of ids)try{await cloud.F.deleteDoc(cloud.F.doc(cloud.db,"items",id))}catch(x){}render();close()})};
+$("ls").onclick=async()=>{const n=await loadStarter();$("lm").textContent=n?n+" items added.":"Already loaded.";$("ca2").value=cats.map(c=>c+((types[c]||[]).length?": "+types[c].join(", "):"")).join("\n")};
+$("sc").onclick=async()=>{cats=[];types={};$("ca2").value.split("\n").forEach(l=>{const i=l.indexOf(":"),n=(i<0?l:l.slice(0,i)).trim();if(!n||cats.includes(n))return;cats.push(n);const t=i<0?[]:l.slice(i+1).split(",").map(s=>s.trim()).filter(Boolean);if(t.length)types[n]=t});if(!cats.length){cats=DEF_CATS.slice();types=JSON.parse(JSON.stringify(DEF_TYPES))}if(cat!=="All"&&!cats.includes(cat))cat="All";await saveCats();render();$("ms").textContent="Categories saved."};
+$("mk").onclick=()=>{$("bk").value=JSON.stringify({cats,types,items});$("bk").select();$("ms").textContent=items.length+" items in backup. Copy all the text."};
+$("rs").onclick=async()=>{try{const d=JSON.parse($("bk").value);if(!Array.isArray(d.items))throw 0;cats=d.cats||cats;types=d.types||types;
+for(const it of d.items)await saveItem(it);await saveCats();render();$("ms").textContent="Restored "+d.items.length+" items."}catch(e){$("ms").textContent="That text isn’t a valid backup."}}};
 
-          <!-- Portfolio Item 3 -->
-          <div class="col-md-4">
-              <div class="work-box">
-                  <div class="work-img">
-                      <img src="img/sticker.jpg" alt="Project 3" class="img-fluid">
-                  </div>
-                  <div class="work-content">
-                      <h2 class="w-title">Profile</h2>
-                      
-                      <a href="demos/project3/index.html" class="btn btn-primary" target="_blank">View Demo</a>
-                  </div>
-              </div>
-          </div>
-      </div>
-  </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-  
-
-  <!--/ Section Contact-Footer Star /-->
-  <section class="paralax-mf footer-paralax bg-image sect-mt4 route" style="background-image: url(img/overlay-bg.jpg)">
-    <div class="overlay-mf"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="contact-mf">
-            <div id="contact" class="box-shadow-full">
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="title-box-2">
-                    <h5 class="title-left">
-                      Send an Email
-                    </h5>
-                  </div>
-                  <div>
-                    <form id="contactForm" action="https://formspree.io/f/xeqybrbo" method="post" class="contactForm">
-                      <div id="sendmessage">Your message has been sent. Thank you!</div>
-                      <div id="errormessage">Oops! Something went wrong, and we couldn't send your message.</div>
-                      <div class="row">
-                          <div class="col-md-12 mb-3">
-                              <div class="form-group">
-                                  <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required />
-                                  <div class="validation"></div>
-                              </div>
-                          </div>
-                          <div class="col-md-12 mb-3">
-                              <div class="form-group">
-                                  <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required />
-                                  <div class="validation"></div>
-                              </div>
-                          </div>
-                          <div class="col-md-12 mb-3">
-                              <div class="form-group">
-                                  <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required />
-                                  <div class="validation"></div>
-                              </div>
-                          </div>
-                          <div class="col-md-12 mb-3">
-                              <div class="form-group">
-                                  <textarea class="form-control" name="message" rows="5" required placeholder="Message"></textarea>
-                                  <div class="validation"></div>
-                              </div>
-                          </div>
-                          <div class="col-md-12">
-                              <button type="submit" class="button button-a button-big button-rounded">Send Message</button>
-                          </div>
-                      </div>
-                  </form>
-                  
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="title-box-2 pt-4 pt-md-0">
-                    <h5 class="title-left">
-                      Get in Touch
-                    </h5>
-                  </div>
-                  <div class="more-info">
-                    <p class="lead">
-                      Come find me . 
-                    </p>
-                    <ul class="list-ico">
-                      <li><span class="ion-ios-location"></span>  Labone-Coffe Shop,Accra</li>
-                      <li><span class="ion-ios-telephone"></span> (233) 547-157-164</li>
-                      <li><span class="ion-email"></span> jboyedoe0001@gmail.com</li>
-                    </ul>
-                  </div>
-                  <div class="socials">
-                    <ul>
-                      <li><a href="https://www.instagram.com/sparklight_joe?igsh=MzNlNGNkZWQ4Mg"><span class="ico-circle"><i class="ion-social-instagram"></i></span></a></li>
-                      <li><a href=" https://x.com/sparklightjoe?t=1kwf1u0Al01b-SFm6qUx3w&s=08"><span class="ico-circle"><i class="ion-social-twitter"></i></span></a></li>
-                      <li><a href="https://pin.it/1LBM1qmhu"><span class="ico-circle"><i class="ion-social-pinterest"></i></span></a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <footer>
-      <div class="container">
-        <div class="row">
-          <div class="col-sm-12">
-            <div class="copyright-box">
-              <p class="copyright">&copy; Copyright <strong>Sparklight</strong>. All Rights Reserved</p>
-             
-            </div>
-          </div>
-        </div>
-      </div>
-    </footer>
-  </section>
-  <!--/ Section Contact-footer End /-->
-
-  <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
-  <div id="preloader"></div>
-<!-- JavaScript Libraries -->
-<script src="lib/jquery/jquery.min.js" defer></script>
-<script src="lib/jquery/jquery-migrate.min.js" defer></script>
-<script src="lib/popper/popper.min.js" defer></script>
-<script src="lib/bootstrap/js/bootstrap.min.js" defer></script>
-<script src="lib/easing/easing.min.js" defer></script>
-<script src="lib/counterup/jquery.waypoints.min.js" defer></script>
-<script src="lib/counterup/jquery.counterup.js" defer></script>
-<script src="lib/owlcarousel/owl.carousel.min.js" defer></script>
-<script src="lib/lightbox/js/lightbox.min.js" defer></script>
-<script src="lib/typed/typed.min.js" defer></script>
-
-<!-- Template Main Javascript File -->
-<script src="js/main.js" defer></script>
-
+const M_TYPES={"Bedroom":["Comforter set","Bedspread","Duvet cover","Bedsheets","Blanket","Pillow","Mattress","Mattress topper","Mattress protector","Kids bedding"],"Living Room":["Sofa","Sofa cover","Curtains","Curtain rod","Cushion","Rug","Throw blanket","Pouf"],"Bathroom":["Bathrobe","Towel","Bath mat"],"Kitchen & Dining":["Placemat","Tray"],"Decor":["Shelving","Diffuser & humidifier","Figurines","Fragrance"],"Other":[]};
+/* name|type|brand|price (GHS, from maydanhome.com; "(from)" = lowest price of a range) */
+const CATALOG=`Maydan Cloud Sofa|Sofa|Maydan|15000
+Maydan Pocket Spring Mattress + Memory Foam Topper (from)|Mattress|Maydan|3000
+Maydan L-shaped Sofa|Sofa|Maydan|7000
+Fieldcrest Luxury Collection-DCS (from)|Duvet cover|Fieldcrest|4875
+Valentini Bianco Comforter Set 7pcs|Comforter set|Valentini|4312
+Manterol Bedspread Set|Bedspread|Manterol|3960
+Cannon Comforter Set 8pcs Q/S|Comforter set|Cannon|3868
+Fieldcrest Luxury Comforter Set 11pcs|Comforter set|Fieldcrest|3288
+Cannon Duvet Cover Set King 4pcs|Duvet cover|Cannon|2700
+Cannon Bedspread Stonewash (from)|Bedspread|Cannon|1365
+Valentini Bianco Microfiber Comforter Set|Comforter set|Valentini|2343
+Casa Home Embossed K/S Comforter Set 6pcs|Comforter set|Casa Home|2343
+Fieldcrest Luxury Comforter Set 8pcs|Comforter set|Fieldcrest|2343
+Duvet Cover Set Queen Size Cotton|Duvet cover||2300
+Jacquard Comforter Set 12pcs KS|Comforter set|Maydan|2196
+Cannon Duvet Cover Set Californian King 6pcs|Duvet cover|Cannon|1999
+Manterol Bedcover Set (from)|Bedspread|Manterol|1793
+Cannon Bedspread Set|Bedspread|Cannon|1900
+Fieldcrest Luxury Summer Bedspread|Bedspread|Fieldcrest|1755
+Duvet Cover (from)|Duvet cover||1115
+Cannon Duvet Cover Set Poly Stripe (from)|Duvet cover|Cannon|1270
+Cannon Duvet Cover Set Q/S|Duvet cover|Cannon|1520
+Bedsheet Set Queen Size 6pcs|Bedsheets||1399
+Cannon Bedspread + 2 Pillow Shams 100% Cotton|Bedspread|Cannon|1369
+Manterol Edredon Bedspread Set|Bedspread|Manterol|1271
+Mattress Topper King Size|Mattress topper||1182
+Valentini Bianco Comforter Set 4pcs|Comforter set|Valentini|1170
+Elegance Twin Comforter Set|Comforter set||1170
+Manterol Bouti Summer Bedspread Set|Bedspread|Manterol|1078
+Manterol Bedcover|Bedspread|Manterol|1078
+Cannon Cotton Matelasse|Bedspread|Cannon|1013
+Mattress Topper Queen Size|Mattress topper||1013
+Manterol Duvet Cover Set Single 3pcs|Duvet cover|Manterol|999
+Savoy Duck Feather & Down Pillow|Pillow||972
+Kids Comforter Set 4pcs|Kids bedding||930
+Bathrobe|Bathrobe||853
+Fieldcrest Bedspread Set (Space design)|Bedspread|Fieldcrest|845
+Fieldcrest Bedspread Set (Hot Air Balloon design)|Bedspread|Fieldcrest|845
+Fieldcrest Bedspread Set (Ice Cream design)|Bedspread|Fieldcrest|845
+Fieldcrest Bedspread Set (Rocket design)|Bedspread|Fieldcrest|845
+Cannon Mattress Cover Protector (from)|Mattress protector|Cannon|465
+Red Snow|-||800
+Belmarti GEO Couch Cover (from)|Sofa cover|Belmarti|500
+Belmarti Teide Sofa Cover (from)|Sofa cover|Belmarti|500
+Fashion Comforter Double Q/S 4pcs Printed|Comforter set||761
+Cannon Stripe Bath Mat|Bath mat|Cannon|750
+Snowman Lantern|Figurines||724
+Belmarti Longue Cover L-Shape|Sofa cover|Belmarti|720
+Handcrafted Tray (from)|Tray||400
+Valentini Bianco Twin Comforter Set 3pcs|Comforter set|Valentini|643
+Maydan Microfiber Box Pillow|Pillow|Maydan|641
+Maydan Bedsheet 4pcs Set|Bedsheets|Maydan|620
+Fieldcrest Bedspread Set (single/twin/double)|Bedspread|Fieldcrest|599
+Fashion Bedsheet Set 4pcs|Bedsheets||590
+Fashion Bedsheet Set 4pcs Comforter King Size|Comforter set||584
+Maydan Comforter Set 6pcs King Size|Comforter set|Maydan|576
+Aroma Diffuser Machine|Diffuser & humidifier||550
+Cannon Velour Cotton Bathrobe|Bathrobe|Cannon|550
+Manterol Throw Blanket Doko|Throw blanket|Manterol|499
+Snowman Figure|Figurines||489
+Gnesia Deer|Figurines||489
+Cannon Royal Family Towel 100% Cotton (from)|Towel|Cannon|42
+Storage Shelf with Mirror|Shelving||480
+Handmade Pouf|Pouf||480
+Mist Humidifier with LED Light|Diffuser & humidifier||415
+Fieldcrest Microfiber Duvet/Pillow|Pillow|Fieldcrest|402
+Monterol Casa Bedsheet Set|Bedsheets||399
+Wooden Shelving Unit|Shelving||395
+Housemaid Uniforms|-||355
+Manterol Rug Round|Rug|Manterol|350
+Manterol Cushion Cover|Cushion|Manterol|330
+Manterol Throw Blanket Plaid Ottoman|Throw blanket|Manterol|329
+Manterol Rug|Rug|Manterol|280
+Maydan Blanket King Size|Blanket|Maydan|280
+Cannon Soft & Smooth Pillow|Pillow|Cannon|264
+Cannon Fiber Pillow|Pillow|Cannon|250
+Maydan Blanket Queen Size|Blanket|Maydan|240
+Manterol Casa Cushion Cover|Cushion|Manterol|220
+Solid Weaving Blackout Curtain|Curtains||218
+Faux Linen Curtains|Curtains||218
+Kuibu Curtain Rods|Curtain rod|Kuibu|206
+Maydan Curtain Rod|Curtain rod|Maydan|184
+Maydan Curtain Rod (2)|Curtain rod|Maydan|184
+Royal Towel Bathmat Cotton|Bath mat||180
+Micro Fiber Blackout Curtain|Curtains||180
+Cocoa Hand Bag|-||170
+Fragrance Art Ceramic|Fragrance||169
+PVC Placemat|Placemat||127
+Valentini Cushion|Cushion|Valentini|110
+Voil Curtains|Curtains||96
+LTX Cushion (from)|Cushion||65
+Voile Window Curtain|Curtains||80`;
+async function loadStarter(){
+if(false){}
+else{for(const c of Object.keys(M_TYPES)){if(!cats.includes(c))cats.push(c);types[c]=[...new Set([...(types[c]||[]),...M_TYPES[c]])]}}
+const t2c={};Object.entries(M_TYPES).forEach(([c,l])=>l.forEach(t=>t2c[t]=c));
+const rows=CATALOG.split("\n");let added=0;
+for(let i=0;i<rows.length;i++){const [n,t,b,p]=rows[i].split("|"),id="m"+(i+1);if(items.some(x=>x.id===id))continue;
+await saveItem({id,starter:1,name:n,cat:t2c[t]||"Other",type:t2c[t]?t:"",brand:b||"",color:"",price:+p,sku:"",img:""});added++}
+await saveCats();cat="All";type="All";render();return added}
+function quick(){const l=lastList;
+sheet(`<h3>Quick edit (${l.length} items)</h3><div class="mute" style="margin-bottom:8px">Shows the items in your current filter. Change a price and it saves when you leave the box. Tap a picture to add or change its photo.</div>
+<div class="row"><input id="pc" type="number" inputmode="decimal" placeholder="% change, e.g. 5 or -10"><button id="pa" style="flex:none">Apply to all</button></div>
+<div id="ql">${l.map(i=>`<div class="row" style="align-items:center"><img data-ph="${i.id}" src="${i.img||PH}" alt="" style="flex:none;width:52px;height:52px;border-radius:8px;object-fit:cover;background:var(--line)"><div style="flex:2;font-size:14px">${esc(i.name)}</div><input data-pr="${i.id}" type="number" inputmode="decimal" value="${i.price}" style="flex:1.2"></div>`).join("")}</div>
+<input id="qf" class="vh" type="file" accept="image/*"><button class="ghost" id="qc" style="width:100%;margin-top:8px">Done</button>`);
+let ph=null;
+$("qc").onclick=()=>{close();render()};
+$("ql").onclick=e=>{const p=e.target.closest("[data-ph]");if(p){ph=p;$("qf").click()}};
+$("qf").onchange=async e=>{const f=e.target.files[0];if(!f||!ph)return;const d=await compress(f),it=items.find(x=>x.id===ph.dataset.ph);it.img=d;if(it.imgs&&it.imgs.length)it.imgs[0]=d;else it.imgs=[d];stamp(it);await saveItem(it);ph.src=d;e.target.value=""};
+$("ql").onchange=async e=>{const t=e.target.closest("[data-pr]");if(!t)return;const v=parseFloat(t.value);if(!(v>=0))return;const it=items.find(x=>x.id===t.dataset.pr);it.price=v;stamp(it);await saveItem(it)};
+$("pa").onclick=async()=>{const p=parseFloat($("pc").value);if(isNaN(p))return;if($("pa").dataset.s!=="1"){$("pa").dataset.s="1";$("pa").textContent="Tap again to confirm";return}
+for(const it of l){it.price=Math.round(it.price*(1+p/100)*100)/100;stamp(it);await saveItem(it)}quick()}}
+$("qe").onclick=quick;
+let camStream=null,camFace="environment";
+function shrink(d,max=640){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.7))};im.onerror=rej;im.src=d})}
+async function openCam(cb,onFail){const stop=()=>{if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;$("cam").style.display="none"};
+try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("none");
+camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:camFace}},audio:false});
+$("cv").srcObject=camStream;$("cam").style.display="flex";
+$("cx").onclick=stop;
+$("cf").onclick=()=>{stop();camFace=camFace==="environment"?"user":"environment";openCam(cb,onFail)};
+$("cs").onclick=()=>{const v=$("cv");if(!v.videoWidth)return;const c=document.createElement("canvas"),s=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*s);c.height=Math.round(v.videoHeight*s);c.getContext("2d").drawImage(v,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",.8);stop();cb(d)}}catch(e){stop();onFail(e)}}
+function prep(src){const w=src.width,h=src.height,sc=Math.min(3,Math.max(1,1800/Math.max(w,h))),c=document.createElement("canvas");c.width=Math.round(w*sc);c.height=Math.round(h*sc);const x=c.getContext("2d");x.drawImage(src,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),a=d.data;let lo=255,hi=0;for(let i=0;i<a.length;i+=4){const g=.299*a[i]+.587*a[i+1]+.114*a[i+2];a[i]=a[i+1]=a[i+2]=g;if(g<lo)lo=g;if(g>hi)hi=g}const k=255/Math.max(1,hi-lo);for(let i=0;i<a.length;i+=4){const g=Math.max(0,Math.min(255,(a[i]-lo)*k));a[i]=a[i+1]=a[i+2]=g}x.putImageData(d,0,0);return c}
+function cropRead(src,cb){const im=new Image();im.onload=()=>{const cv=$("cc"),W=Math.min(innerWidth-24,700),s=W/im.width;cv.width=W;cv.height=Math.round(im.height*s);const x=cv.getContext("2d");let r=null,st=null;
+const draw=()=>{x.drawImage(im,0,0,cv.width,cv.height);if(r){x.strokeStyle="#3f3";x.lineWidth=3;x.strokeRect(r.x,r.y,r.w,r.h)}};draw();
+const pt=e=>{const b=cv.getBoundingClientRect();return {x:(e.clientX-b.left)*cv.width/b.width,y:(e.clientY-b.top)*cv.height/b.height}};
+cv.onpointerdown=e=>{st=pt(e);cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!st)return;const p=pt(e);r={x:Math.min(st.x,p.x),y:Math.min(st.y,p.y),w:Math.abs(p.x-st.x),h:Math.abs(p.y-st.y)};draw()};
+cv.onpointerup=()=>{st=null};
+$("crop").style.display="flex";$("crx").onclick=()=>{$("crop").style.display="none"};
+$("crg").onclick=()=>{$("crop").style.display="none";const rr=r&&r.w>10&&r.h>10?r:{x:0,y:0,w:cv.width,h:cv.height},k=1/s,c=document.createElement("canvas");c.width=Math.round(rr.w*k);c.height=Math.round(rr.h*k);c.getContext("2d").drawImage(im,rr.x*k,rr.y*k,rr.w*k,rr.h*k,0,0,c.width,c.height);cb(c)}};im.src=src}
+function showItem(it,vi=0,sq){const vs=it.variants||[],ps=it.pieces||[],ims=it.imgs&&it.imgs.length?it.imgs:(it.img?[it.img]:[]);
+const q=ps.length?(sq&&sq.length===ps.length?sq:ps.map(p=>p.qty||1)):[],tot=ps.reduce((s,p,i)=>s+p.price*q[i],0),base=ps.length?tot:(vs.length?vs[vi].price:it.price);
+const gal=ims.length?`<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:8px">${ims.map((s,k)=>`<img data-vw="${k}" src="${s}" style="height:150px;border-radius:10px;flex:none;cursor:zoom-in">`).join("")}</div>`:"";
+const vch=!ps.length&&vs.length?`<div class="opts">${vs.map((v,i)=>`<button type="button" class="chip ${i===vi?"on":""}" data-vi="${i}">${esc(v.label)} \u00b7 ${money(v.price)}</button>`).join("")}</div>`:"";
+let pl="";
+if(ps.length){const pre=[["Full set",ps.map(p=>p.qty||1)],...ps.map((p,i)=>["Only "+p.label,ps.map((_,j)=>j===i?1:0)])];
+if(ps.length>2&&ps.length<=4)for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++)pre.push([ps[i].label+" + "+ps[j].label,ps.map((_,k)=>k===i||k===j?1:0)]);
+pl=`<div class="mute">What does the customer want? Tap a combination, or use \u2212 and +</div><div class="opts">${pre.map(([n,v])=>`<button type="button" class="chip ${v.join()===q.join()?"on":""}" data-pre="${v.join()}">${esc(n)}</button>`).join("")}</div><table class="tbl">${ps.map((p,i)=>`<tr><td>${esc(p.label)}<div class="mute">${money(p.price)} each</div></td><td style="white-space:nowrap"><button type="button" class="ghost" data-st="${i},-1" style="padding:4px 12px">\u2212</button> <b>${q[i]}</b> <button type="button" class="ghost" data-st="${i},1" style="padding:4px 12px">+</button></td><td>${money(p.price*q[i])}</td></tr>`).join("")}<tr><td colspan="2"><b>Selected total</b></td><td>${money(tot)}</td></tr></table>`}
+priceSheet(it.name+(!ps.length&&vs.length?" \u00b7 "+vs[vi].label:""),base,gal+`<div class="mute">${esc([it.cat,it.type,it.brand,it.color,it.sku].filter(Boolean).join(" \u00b7 "))}</div>`+(it.desc?`<p style="white-space:pre-wrap">${esc(it.desc)}</p>`:"")+byLine(it)+vch+pl,{allow:!it.nodisc,max:it.maxd||0});
+const b=document.createElement("button");b.className="ghost";b.textContent="Edit item";b.style.cssText="width:100%;margin-top:8px";b.onclick=()=>form(it);$("pn").appendChild(b);
+$("pn").querySelectorAll("[data-vw]").forEach(x=>x.onclick=()=>openViewer(ims,+x.dataset.vw));
+$("pn").querySelectorAll("[data-vi]").forEach(x=>x.onclick=()=>showItem(it,+x.dataset.vi));
+$("pn").querySelectorAll("[data-pre]").forEach(x=>x.onclick=()=>showItem(it,vi,x.dataset.pre.split(",").map(Number)));
+$("pn").querySelectorAll("[data-st]").forEach(x=>x.onclick=()=>{const [i,d]=x.dataset.st.split(",").map(Number),n=q.slice();n[i]=Math.max(0,n[i]+d);showItem(it,vi,n)})}
+function showItemOld(it,vi){const vs=it.variants||[],ps=it.pieces||[],tot=ps.reduce((s,p)=>s+p.price*(p.qty||1),0),base=vs.length?vs[vi].price:(ps.length?tot:it.price),ims=it.imgs&&it.imgs.length?it.imgs:(it.img?[it.img]:[]);
+const gal=ims.length?`<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:8px">${ims.map((s,k)=>`<img data-vw="${k}" src="${s}" style="height:150px;border-radius:10px;flex:none;cursor:zoom-in">`).join("")}</div>`:"";
+const vch=vs.length?`<div class="opts">${vs.map((v,i)=>`<button type="button" class="chip ${i===vi?"on":""}" data-vi="${i}">${esc(v.label)} · ${money(v.price)}</button>`).join("")}</div>`:"";
+const pl=ps.length?`<table class="tbl">${ps.map(p=>`<tr><td>${esc(p.label)}${p.qty>1?" × "+p.qty:""}</td><td>${money(p.price*(p.qty||1))}</td></tr>`).join("")}<tr><td><b>Total set</b></td><td>${money(tot)}</td></tr></table>`:"";
+priceSheet(it.name+(vs.length?" · "+vs[vi].label:""),base,gal+`<div class="mute">${esc([it.cat,it.type,it.brand,it.color,it.sku].filter(Boolean).join(" · "))}</div>`+(it.desc?`<p style="white-space:pre-wrap">${esc(it.desc)}</p>`:"")+vch+pl);
+const b=document.createElement("button");b.className="ghost";b.textContent="Edit item";b.style.cssText="width:100%;margin-top:8px";b.onclick=()=>form(it);$("pn").appendChild(b);
+$("pn").querySelectorAll("[data-vi]").forEach(x=>x.onclick=()=>showItem(it,+x.dataset.vi))}
+$("stg").onchange=e=>setStarter(e.target.checked);
+function countUp(el,to){if(!el||!(to>0))return;const t0=performance.now(),d=550;const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=money(k<1?to*e:to);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=document.createElement("span"),d=Math.max(r.width,r.height);if(getComputedStyle(b).position==="static")b.style.position="relative";b.style.overflow="hidden";s.className="rip";s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),560)});
+const APP_V="2026-12-09 j";
+try{if(localStorage.getItem("pb-anim")==="0")document.documentElement.classList.add("noanim")}catch(e){}
+async function pwHash(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("pb:"+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return "x"+btoa(unescape(encodeURIComponent(s)))}}
+async function getPw(){try{return (await req(tx("meta").get("pwHash")))||""}catch(e){return ""}}
+async function guard(fn){if(cloud.on){if(!isAdmin){toast("Only the admin can delete shared items. Sign in as admin in Settings.");return}await fn();return}const h=await getPw();if(h)askPw(h,fn);else newPw(fn)}
+function askPw(h,fn,t="Enter password to delete",lab="Delete"){sheet(`<h3>${t}</h3><input id="pw1" type="password" placeholder="Password" autocomplete="off"><p class="mute" id="pwm"></p><div class="row"><button class="ghost" id="pwc">Cancel</button><button class="warn" id="pwo">${lab}</button></div><button class="ghost" id="pwf" style="width:100%;margin-top:8px">Forgot password?</button>`);
+$("pwc").onclick=close;$("pwf").onclick=()=>forgot(fn);$("pwo").onclick=async()=>{if(await pwHash($("pw1").value)===h){close();await fn()}else $("pwm").textContent="Wrong password."}}
+function newPw(fn){sheet(`<h3>Set a delete password</h3><div class="mute" style="margin-bottom:8px">You will need this password every time you delete something. It can’t be recovered if you forget it.</div><input id="pw1" type="password" placeholder="New password (4+ characters)" style="margin-bottom:8px"><input id="pw2" type="password" placeholder="Repeat password"><p class="mute" id="pwm"></p><div class="row"><button class="ghost" id="pwc">Cancel</button><button id="pwo">Save</button></div>`);
+$("pwc").onclick=close;$("pwo").onclick=async()=>{const a=$("pw1").value;if(a.length<4){$("pwm").textContent="Use at least 4 characters.";return}if(a!==$("pw2").value){$("pwm").textContent="The two passwords don’t match.";return}const h=await pwHash(a),rc=genCode(),rh=await pwHash(rc.replace(/-/g,""));try{const st=tx("meta","readwrite");st.put(h,"pwHash");st.put(rh,"rcHash")}catch(e){}showCode(rc,()=>{close();if(fn)askPw(h,fn)})}}
+function genCode(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",u=new Uint8Array(16);crypto.getRandomValues(u);return [0,4,8,12].map(i=>[...u.slice(i,i+4)].map(x=>A[x%A.length]).join("")).join("-")}
+function showCode(rc,done){sheet(`<h3>Your recovery code</h3><div class="mute" style="margin-bottom:8px">If you forget your password, this code lets you set a new one without losing your items. Write it down or take a screenshot now. It is shown only once.</div><div style="font:700 22px/1.3 ui-monospace,Menlo,monospace;letter-spacing:1px;text-align:center;padding:14px;border:1px dashed var(--line);border-radius:10px;margin-bottom:10px;user-select:all">${rc}</div><label style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><input type="checkbox" id="rcs" style="width:auto"> I have saved this code</label><button id="rcb" disabled style="width:100%">Continue</button>`);
+$("rcs").onchange=e=>{$("rcb").disabled=!e.target.checked};$("rcb").onclick=done}
+function forgot(fn){sheet(`<h3>Reset with recovery code</h3><div class="mute" style="margin-bottom:8px">Enter the recovery code you saved when you set your password.</div><input id="rc1" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off"><p class="mute" id="pwm"></p><div class="row"><button class="ghost" id="pwc">Cancel</button><button id="pwo">Check code</button></div>`);
+$("pwc").onclick=close;$("pwo").onclick=async()=>{let rh="";try{rh=(await req(tx("meta").get("rcHash")))||""}catch(e){}const c=$("rc1").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(rh&&await pwHash(c)===rh)newPw(fn);else $("pwm").textContent=rh?"That code doesn’t match.":"No recovery code was saved for this password."}}
+let userName="",devLabel="Unknown phone";
+try{userName=localStorage.getItem("pb-name")||""}catch(e){}
+(async()=>{try{let l="";const ua=navigator.userAgent||"";
+if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){const h=await navigator.userAgentData.getHighEntropyValues(["model"]);const m=h.model||"";l=m?(/^SM-/.test(m)?"Samsung Galaxy ("+m+")":m):""}
+if(!l){if(/iPhone/.test(ua))l="iPhone";else if(/iPad/.test(ua))l="iPad";else{const mm=/Android[^;]*;\s*([^;)]+)/.exec(ua),md=mm?mm[1].trim():"";l=md&&md!=="K"?(/^SM-/.test(md)?"Samsung Galaxy ("+md+")":md):/Android/.test(ua)?"Android phone":/Windows|Macintosh|Linux/.test(ua)?"Computer":"Unknown phone"}}
+devLabel=l}catch(e){}})();
+function stamp(it){it.updated=Date.now();it.editedBy=userName||"Unnamed";it.editedDevice=devNow()}
+const fmtD=t=>t?new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"";
+function byLine(it){if(!it.addedBy&&!it.editedBy)return "";return `<div class="mute" style="margin:6px 0">${it.addedBy?"Added by "+esc(it.addedBy)+" ("+esc(it.addedDevice||"?")+")":""}${it.editedBy&&it.updated?" \u00b7 Last edited by "+esc(it.editedBy)+" ("+esc(it.editedDevice||"?")+") "+fmtD(it.updated):""}</div>`}
+function askName(){sheet(`<h3>Who is using this phone?</h3><div class="mute" style="margin-bottom:8px">Your name is saved on every item you add or edit, so everyone can see who did what.</div><input id="un2" placeholder="Your name" autocomplete="name"><div class="row" style="margin-top:8px"><button class="ghost" id="un3">Skip</button><button id="un4">Save</button></div>`);$("un3").onclick=close;$("un4").onclick=()=>{userName=$("un2").value.trim();try{localStorage.setItem("pb-name",userName)}catch(x){}close()}}
+let cloud={on:false},isAdmin=false;
+const devNow=()=>isAdmin?"Admin":devLabel;
+async function putLocal(it){try{await req(tx("items","readwrite").put(it))}catch(e){}}
+async function delLocal(id){try{await req(tx("items","readwrite").delete(id))}catch(e){}}
+function parseFbCfg(t){const o={};for(const k of["apiKey","authDomain","projectId","storageBucket","messagingSenderId","appId"]){const m=new RegExp(k+"\\s*:\\s*[\"']([^\"']+)[\"']").exec(t);if(m)o[k]=m[1]}return o}
+const cstat=()=>cloud.on?"Connected to the shared catalog"+(isAdmin?" \u00b7 signed in as admin":"")+" \u00b7 "+(cloud.n||0)+" items online":"Not connected";
+const updCloud=()=>{if($("cst"))$("cst").textContent=cstat()};
+async function cloudInit(cfg){if(cloud.on)return;if(window.claude)throw new Error("The shared catalog works in the GitHub app, not inside Claude.");
+const B="https://www.gstatic.com/firebasejs/10.14.1/",A=await import(B+"firebase-app.js"),F=await import(B+"firebase-firestore.js"),U=await import(B+"firebase-auth.js");
+const app=A.initializeApp(cfg),db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager(),cacheSizeBytes:-1})}),auth=U.getAuth(app);
+cloud={on:true,db,auth,F,U,n:0};
+U.onAuthStateChanged(auth,u=>{isAdmin=!!u;updCloud()});
+F.onSnapshot(F.collection(db,"items"),snap=>{let ch=false;
+snap.docChanges().forEach(c=>{const r=c.doc.data(),id=c.doc.id;
+if(c.type==="removed"){const k=items.findIndex(x=>x.id===id);if(k>=0){items.splice(k,1);sel.delete(id);delLocal(id);ch=true}return}
+const k=items.findIndex(x=>x.id===id);
+if(k<0||(r.updated||0)>(items[k].updated||0)){if(k>=0)items[k]=r;else items.push(r);putLocal(r);ch=true}});
+cloud.n=snap.size;if(ch)render();updCloud()},e=>toast("Shared catalog: "+(e.code||e.message)))}
+async function cloudPush(it){if(!cloud.on)return;if(/^m\d+$/.test(it.id)&&!it.updated)return Promise.resolve();
+const d=JSON.parse(JSON.stringify(it));try{if(d.imgs&&d.imgs.length){d.imgs=await Promise.all(d.imgs.slice(0,3).map(x=>shrink(x,560)));d.img=d.imgs[0]}}catch(e){}if(JSON.stringify(d).length>900000&&d.imgs&&d.imgs.length>2)d.imgs=d.imgs.slice(0,2);
+return cloud.F.setDoc(cloud.F.doc(cloud.db,"items",it.id),d).catch(e=>toast("Couldn\u2019t share an item: "+(e.code||e.message)))}
+const FB_DEFAULT={apiKey:"AIzaSyDuKazpLuSgnAxrVjM5HZXemPo44qaIAt8",authDomain:"price-book-b973f.firebaseapp.com",projectId:"price-book-b973f",storageBucket:"price-book-b973f.firebasestorage.app",messagingSenderId:"476688474485",appId:"1:476688474485:web:5bf5d3a95b52011122733c"};
+function openViewer(list,i){const w=$("vw");
+w.innerHTML=list.map(s=>`<div style="flex:none;width:100vw;height:100%;scroll-snap-align:center;overflow:auto;display:flex"><img src="${s}" style="margin:auto;max-width:100%;max-height:100%;object-fit:contain"></div>`).join("");
+$("vwr").style.display="block";w.scrollLeft=i*innerWidth;
+const upd=()=>{$("vwc").textContent=(Math.round(w.scrollLeft/innerWidth)+1)+" / "+list.length};upd();w.onscroll=upd;
+w.querySelectorAll("img").forEach(im=>{im.onclick=()=>{const z=im.dataset.z==="1";im.dataset.z=z?"":"1";im.style.maxWidth=z?"100%":"none";im.style.maxHeight=z?"100%":"none";im.style.width=z?"":"250%";im.style.height=z?"":"auto"}});
+$("vwx").onclick=()=>{$("vwr").style.display="none"}}
+function calcEval(e){const t=e.replace(/\u00d7/g,"*").replace(/\u00f7/g,"/").replace(/\u2212/g,"-");if(!/^[0-9+\-*\/. ]+$/.test(t))return NaN;
+const tk=t.match(/\d+\.?\d*|\.\d+|[+\-*\/]/g);if(!tk)return NaN;
+const out=[],ops=[],pr={"+":1,"-":1,"*":2,"/":2};let prev=null;
+for(const x of tk){if(/^[0-9.]/.test(x)){out.push(parseFloat(x));prev="n"}else{if(prev!=="n"){if(x==="-")out.push(0);else return NaN}
+while(ops.length&&pr[ops[ops.length-1]]>=pr[x])out.push(ops.pop());ops.push(x);prev="o"}}
+if(prev!=="n")return NaN;while(ops.length)out.push(ops.pop());
+const st=[];for(const x of out){if(typeof x==="number")st.push(x);else{const b=st.pop(),a=st.pop();st.push(x==="+"?a+b:x==="-"?a-b:x==="*"?a*b:a/b)}}return st[0]}
+function openCalc(){let ex="";const fmt=n=>String(Math.round(n*100)/100),ops="+\u2212\u00d7\u00f7";
+const keys=["C","\u232b","%","\u00f7","7","8","9","\u00d7","4","5","6","\u2212","1","2","3","+","0","00",".","="];
+sheet(`<h3>Calculator</h3><div id="cd" style="font-size:30px;font-weight:700;text-align:right;min-height:42px;word-break:break-all"></div><div id="cp2" class="mute" style="text-align:right;min-height:22px;margin-bottom:8px"></div><div id="ck" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${keys.map(k=>`<button type="button" class="ghost" data-k="${k}" style="padding:14px 0;font-size:20px;${k==="="?"background:var(--acc);color:var(--accink)":""}">${k}</button>`).join("")}</div><div class="mute" style="margin-top:10px">Take a discount off the result:</div><div class="opts">${[10,20,30,40].map(d=>`<button type="button" class="chip" data-d="${d}">\u2212${d}%</button>`).join("")}</div><button class="ghost" id="cc" style="width:100%;margin-top:6px">Close</button>`);
+const show=()=>{$("cd").textContent=ex||"0";const v=calcEval(ex);$("cp2").textContent=ex.length>1&&[...ex.slice(1)].some(c=>ops.includes(c))&&isFinite(v)?"= "+fmt(v):""};
+$("ck").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;
+if(k==="C")ex="";else if(k==="\u232b")ex=ex.slice(0,-1);
+else if(k==="="){const v=calcEval(ex);if(isFinite(v))ex=fmt(v)}
+else if(k==="%"){const m=/(\d+\.?\d*)$/.exec(ex);if(m)ex=ex.slice(0,m.index)+fmt(parseFloat(m[1])/100)}
+else if(ops.includes(k)){if(!ex){if(k==="\u2212")ex=k}else if(ops.includes(ex.slice(-1)))ex=ex.slice(0,-1)+k;else ex+=k}
+else ex+=k;show()};
+$("pn").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const v=calcEval(ex);if(isFinite(v)){ex=fmt(v*(1-b.dataset.d/100));show()}});
+$("cc").onclick=close;show()}
+$("cbtn").onclick=openCalc;
+const D7=7*864e5;
+function applyFS(l){const cr=i=>i.created||+((/^i(\d+)$/.exec(i.id)||[])[1]||0),up=i=>i.updated||cr(i),hasP=i=>!!((i.imgs&&i.imgs.length)||i.img);
+const f={attn:i=>!hasP(i)||!(i.price>0)||!i.desc,nophoto:i=>!hasP(i),noprice:i=>!(i.price>0),nodesc:i=>!i.desc,new7:i=>cr(i)>Date.now()-D7,edit7:i=>!!i.updated&&i.updated>Date.now()-D7,mine:i=>!/^m\d+$/.test(i.id)}[fShow];
+let r=f?l.filter(f):l;
+const so={new:(a,b)=>cr(b)-cr(a),old:(a,b)=>cr(a)-cr(b),edit:(a,b)=>up(b)-up(a),az:(a,b)=>a.name.localeCompare(b.name),lo:(a,b)=>a.price-b.price,hi:(a,b)=>b.price-a.price}[fSort];
+return so?r.slice().sort(so):r}
+async function setStarter(on){starterOn=on;try{await req(tx("meta","readwrite").put(on,"starterOn"))}catch(e){}if(on)await loadStarter();if($("so"))$("so").checked=on;if($("ls"))$("ls").style.display=on?"":"none";render()}
+function toast(t){let d=$("toast");if(!d){d=document.createElement("div");d.id="toast";d.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--warn);color:#fff;padding:12px;border-radius:10px;z-index:9;font-size:14px";document.body.appendChild(d)}d.textContent=t;d.style.display="block";setTimeout(()=>{d.style.display="none"},5000)}
+const toBlob=d=>{const [h,b]=d.split(","),m=/:(.*?);/.exec(h)[1],a=atob(b),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:m})};
+$("sa").onclick=()=>{lastList.forEach(i=>sel.add(i.id));render()};
+$("dsel").onclick=async()=>{const b=$("dsel");if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="Tap again: delete "+sel.size;setTimeout(()=>{b.dataset.s="";b.textContent="Delete"},4000);return}b.dataset.s="";b.textContent="Delete";guard(async()=>{for(const id of [...sel])await delItem(id);sel.clear();render();close()})};
+let themeMode="auto";try{themeMode=localStorage.getItem("pb-theme")||"auto"}catch(e){}
+const THEMES={auto:"◐ Auto",light:"☀ Light",dark:"☾ Dark"};
+const applyTheme=()=>{const h=document.documentElement;if(themeMode==="auto")h.removeAttribute("data-theme");else h.setAttribute("data-theme",themeMode);$("th").textContent=THEMES[themeMode]};
+$("th").onclick=()=>{themeMode={auto:"light",light:"dark",dark:"auto"}[themeMode]||"auto";try{localStorage.setItem("pb-theme",themeMode)}catch(e){}applyTheme()};applyTheme();
+function loadScript(u){return new Promise((res,rej)=>{if(window.Tesseract)return res();const s=document.createElement("script");s.src=u;s.onload=res;s.onerror=()=>rej(new Error("load"));document.head.appendChild(s)})}
+async function ocrText(blob){if($("pe"))$("pe").textContent="Loading the text reader (first time only, needs internet)…";
+await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
+const w=await Tesseract.createWorker("eng",1,{logger:m=>{if($("pe")&&m.status==="recognizing text")$("pe").textContent="Reading label… "+Math.round(m.progress*100)+"%"}});
+await w.setParameters({tessedit_pageseg_mode:"11"});const pc=prep(blob instanceof Blob?await createImageBitmap(blob):blob),r=await w.recognize(pc);try{await w.terminate()}catch(e){}ocrLast={w:pc.width,h:pc.height,words:(r.data.words||[]).map(z=>({t:z.text,c:z.confidence,b:z.bbox}))};
+return cleanOcr(r.data)}
+let ocrLast=null;
+function cleanOcr(d){const keep=w=>w.confidence>=55&&/[A-Za-z0-9]{2,}/.test(w.text);
+const L=(d.lines||[]).map(l=>(l.words||[]).filter(keep).map(w=>w.text.replace(/^[^A-Za-z0-9\u20b5]+|[^A-Za-z0-9%]+$/g,"")).filter(Boolean).join(" ")).filter(x=>x.length>1);
+return L.length?L.join("\n"):(d.text||"").replace(/[^A-Za-z0-9 .,\-\/\u20b5\u00d7%\n]/g," ").replace(/ +/g," ")}
+const SYN={pillow:["Pillow","Bedding","Bedroom"],towel:["Towel","Towels","Bathroom"],curtain:["Curtains","Living Room"],duvet:["Duvet cover","Bedding","Bedroom"],comforter:["Comforter set","Bedding","Bedroom"],bedsheet:["Bedsheets","Bedding","Bedroom"],sheet:["Bedsheets","Bedding","Bedroom"],bedspread:["Bedspread","Bedding","Bedroom"],blanket:["Blanket","Bedding","Bedroom"],rug:["Rug","Rugs","Living Room"],cushion:["Cushion","Living Room"],mirror:["Mirrors","Wall decor"],robe:["Bathrobe","Bathroom","Towels"],mat:["Bath mat","Bathroom"],sofa:["Sofa","Furniture","Living Room"],lamp:["Lighting"],light:["Lighting"],shelf:["Shelving","Furniture"],tray:["Tray","Kitchen"],vase:["Wall decor","Decor"]};
+async function ocrJson(prompt,o){return groupText(await ocrText(o.images[0]))}
+function groupText(raw){
+const words=raw.replace(/\s+/g," ").trim();
+const t=" "+words.toLowerCase().replace(/[^a-z0-9]+/g," ")+" ";
+const has=w=>{w=String(w).toLowerCase().trim();return !!w&&(t.includes(" "+w+" ")||t.includes(" "+w+"s ")||(w.endsWith("s")&&t.includes(" "+w.slice(0,-1)+" ")))};
+const sc={},bt={},low=s=>String(s).toLowerCase();
+cats.forEach(c=>{sc[c]=has(c)?2:0;(types[c]||[]).forEach(ty=>{if(has(ty)){sc[c]+=3;bt[c]=bt[c]||ty}else ty.split(" ").forEach(w=>{if(w.length>3&&has(w))sc[c]+=1})})});
+Object.keys(SYN).forEach(k=>{if(!has(k))return;SYN[k].forEach(n=>{cats.forEach(c=>{if(low(c)===low(n))sc[c]+=3;const ty=(types[c]||[]).find(x=>low(x)===low(n));if(ty){sc[c]+=3;bt[c]=bt[c]||ty}})})});
+const ranked=cats.filter(c=>sc[c]>0).sort((a,b)=>sc[b]-sc[a]),best=ranked[0]||"";
+const brand=[...new Set(items.map(i=>i.brand).filter(Boolean))].find(b=>has(b))||"",color=COLORS.find(c=>has(c))||"";
+const sz=/(\d+)\s*[x×]\s*(\d+)\s*(cm|mm|m)?/i.exec(words);
+const line=raw.split("\n").map(l=>l.replace(/[^A-Za-z0-9 \-&']/g,"").trim()).filter(l=>/[A-Za-z]{3}/.test(l)&&l.length<=30).sort((a,b)=>b.replace(/[^A-Za-z]/g,"").length-a.replace(/[^A-Za-z]/g,"").length)[0]||"";
+const pm=/(?:ghs|₵|cedis?)\s*([0-9][0-9,]*(?:\.[0-9]+)?)|([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:ghs|₵|cedis?)/i.exec(words),szw=[...new Set((words.match(/\b(king|queen|double|single|twin|[123][- ]?seater)\b/gi)||[]).map(x=>x.toLowerCase()))];
+return {raw:words,price:pm?parseFloat((pm[1]||pm[2]).replace(/,/g,"")):"",size:sz?sz[0].trim():szw.join(", "),words:words.slice(0,300),name:(line+(sz?" "+sz[1]+"x"+sz[2]+(sz[3]||"cm"):"")).trim(),brand,color,category:best,type:best?bt[best]||"":"",similarCategories:ranked.slice(1,3),newCategory:"",newType:""}}
+(async()=>{try{if(window.claude&&claude.use){const s=await claude.use("sample");if(s){const l=await (s.limits&&s.limits());if(l&&l.images)smp=s}}}catch(e){}})();
+let aiKey="",aiProv="gemini";
+try{const a=JSON.parse(localStorage.getItem("pb-ai")||"null");if(a){aiKey=a.k||"";aiProv=a.p||"gemini"}}catch(e){}
+async function aiJson(prompt,o){const bl=o.images[0],mt=bl.type||"image/jpeg";
+const b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]);fr.onerror=rej;fr.readAsDataURL(bl)});
+let txt="",j,r;
+if(aiProv==="claude"){r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":aiKey,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-haiku-5-5",max_tokens:700,messages:[{role:"user",content:[{type:"image",source:{type:"base64",media_type:mt,data:b64}},{type:"text",text:prompt}]}]})});
+j=await r.json();if(!r.ok){const er=new Error("api");er.apiMsg=(j.error&&j.error.message)||("HTTP "+r.status);throw er}txt=(j.content||[]).map(c=>c.text||"").join("")}
+else{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key="+encodeURIComponent(aiKey),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({contents:[{parts:[{inline_data:{mime_type:mt,data:b64}},{text:prompt}]}],generationConfig:{responseMimeType:"application/json"}})});
+j=await r.json();if(!r.ok){const er=new Error("api");er.apiMsg=(j.error&&j.error.message)||("HTTP "+r.status);throw er}txt=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(c=>c.text||"").join("")}
+const m=txt.replace(/```json|```/g,"").trim();return JSON.parse(m.slice(m.indexOf("{"),m.lastIndexOf("}")+1))}
+async function openLens(src){$("pe").textContent="Reading words\u2026";
+try{await ocrText(toBlob(src))}catch(e){$("pe").textContent="Couldn\u2019t read the photo. Check your internet and try again.";return}
+$("pe").textContent="";const L=ocrLast,W=Math.min(innerWidth-24,700),f=W/L.w,c=$("lc");
+c.style.width=W+"px";c.style.height=Math.round(L.h*f)+"px";c.style.background="url("+src+") center/100% 100% no-repeat";
+const ws=L.words.filter(w=>w.c>=40&&/[A-Za-z0-9]/.test(w.t));
+c.innerHTML=ws.map((w,i)=>`<div data-wi="${i}" style="position:absolute;left:${w.b.x0*f}px;top:${w.b.y0*f}px;width:${(w.b.x1-w.b.x0)*f}px;height:${(w.b.y1-w.b.y0)*f}px;border:2px solid rgba(255,255,255,.85);border-radius:4px;background:rgba(0,0,0,.25)"></div>`).join("");
+const on=new Set();let mode=null;
+const clean=t=>t.replace(/^[^A-Za-z0-9\u20b5]+|[^A-Za-z0-9%]+$/g,"");
+const paint=()=>{c.querySelectorAll("[data-wi]").forEach(d=>{const s=on.has(+d.dataset.wi);d.style.background=s?"rgba(63,220,120,.55)":"rgba(0,0,0,.25)";d.style.borderColor=s?"#3f3":"rgba(255,255,255,.85)"});$("lsel").textContent=[...on].sort((a,b)=>a-b).map(i=>clean(ws[i].t)).join(" ")};
+const hit=e=>{const d=document.elementFromPoint(e.clientX,e.clientY);return d&&d.dataset&&d.dataset.wi!==undefined?+d.dataset.wi:null};
+c.onpointerdown=e=>{const i=hit(e);if(i===null)return;mode=on.has(i)?"off":"on";mode==="on"?on.add(i):on.delete(i);c.setPointerCapture(e.pointerId);paint()};
+c.onpointermove=e=>{if(!mode)return;const i=hit(e);if(i===null)return;mode==="on"?on.add(i):on.delete(i);paint()};
+c.onpointerup=()=>{mode=null};
+const tx2=()=>$("lsel").textContent.trim();
+$("ln").onclick=()=>{if(tx2())$("nm").value=($("nm").value+" "+tx2()).trim();on.clear();paint()};
+$("lb2").onclick=()=>{if(tx2())$("br").value=tx2();on.clear();paint()};
+$("ld").onclick=()=>{if(tx2())$("ds").value=($("ds").value+" "+tx2()).trim();on.clear();paint()};
+$("lp").onclick=()=>{const m=/[0-9][0-9,]*(?:\.[0-9]+)?/.exec(tx2());if(m)$("pr").value=m[0].replace(/,/g,"");on.clear();paint()};
+$("lcl").onclick=()=>{on.clear();paint()};$("lx").onclick=()=>{$("lens").style.display="none"};
+$("lens").style.display="flex";paint()}
+if(!window.claude)smp=aiKey?{json:aiJson}:{json:ocrJson,local:true};
+load().then(()=>{try{const c=JSON.parse(localStorage.getItem("pb-fb")||"null")||FB_DEFAULT;if(c&&c.projectId&&!window.claude)cloudInit(c).catch(e=>toast("Shared catalog: "+(e.message||e)))}catch(e){}});
+setTimeout(()=>{if(!userName)askName()},900);
+</script>
 </body>
 </html>
